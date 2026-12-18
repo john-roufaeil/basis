@@ -1,0 +1,13 @@
+{
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "chat": "المستشار",
+    "profile": "الملف الشخصي",
+    "profileSubtitle": "إدارة بياناتك الشخصية والمالية",
+    "viewProfile": "عرض الملف الشخصي",
+    "menu": "فتح القائمة",
+    "notifications": "الإشعارات",
+    "skipToMainContent": "تخطي إلى المحتوى الرئيسي",
+    "skipToNavigation": "تخطي إلى التنقل"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "actions": {
+    "submit": "إرسال",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "continue": "متابعة",
+    "skip": "تخطي",
+    "back": "رجوع",
+    "goHome": "الذهاب للرئيسية",
+    "goToSignIn": "الذهاب لتسجيل الدخول",
+    "upload": "رفع",
+    "delete": "حذف {{name}}",
+    "done": "تم",
+    "close": "إغلاق",
+    "edit": "تعديل",
+    "clear": "مسح",
+    "remove": "إزالة",
+    "viewDetails": "عرض تفاصيل {{name}}",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "increase": "زيادة {{name}}",
+    "decrease": "إنقاص {{name}}",
+    "yes": "نعم",
+    "no": "لا",
+    "selectAll": "تحديد الكل ({{count}})",
+    "deselectAll": "إلغاء تحديد الكل",
+    "deleteSelected": "حذف المحدد"
+  }
+}

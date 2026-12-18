@@ -1,0 +1,178 @@
+{
+  "dashboard": {
+    "placeholder": "Placeholder — dashboard widgets go here.",
+    "subtitle": "A snapshot of your finances this month.",
+    "subtitlePeriods": {
+      "thisMonth": "A snapshot of your finances this month.",
+      "lastMonth": "A snapshot of your finances last month.",
+      "last3Months": "A snapshot of your finances over the last 3 months.",
+      "thisYear": "A snapshot of your finances this year.",
+      "last5Years": "A snapshot of your finances over the last 5 years."
+    },
+    "sections": {
+      "keyFigures": "Key figures",
+      "quickInsights": "Quick insights",
+      "yourPlan": "Your goal"
+    },
+    "askAdvisor": "Ask the advisor",
+    "addItem": "Add new item",
+    "hideBalances": "Hide balances",
+    "showBalances": "Show balances",
+    "dataSource": {
+      "title": "Data source",
+      "mock": "Mock data",
+      "backend": "Live data"
+    },
+    "toolbar": {
+      "period": "Period",
+      "periods": {
+        "thisMonth": "This month",
+        "lastMonth": "Last month",
+        "last3Months": "3 months",
+        "thisYear": "This year",
+        "last5Years": "5 years"
+      },
+      "account": "Account",
+      "allAccounts": "All accounts",
+      "customize": "Customize",
+      "reset": "Reset to default",
+      "cards": {
+        "stats": "Key figures",
+        "insights": "Quick insights",
+        "goal": "Goal progress",
+        "budget": "Budget split",
+        "activity": "Recent activity",
+        "anomalies": "Anomalies",
+        "recurringCharges": "Recurring charges",
+        "investmentPlans": "Investment plans"
+      }
+    },
+    "stats": {
+      "balance": "Total Balance",
+      "income": "Income",
+      "spending": "Spending",
+      "savingsRate": "Savings Rate",
+      "vsLastMonth": "vs last month",
+      "vsPreviousPeriod": "vs previous period",
+      "drillDown": "View {{stat}} transactions",
+      "tooltips": {
+        "balance": "Combined balance across all your linked accounts, right now.",
+        "income": "Money received across all accounts during this period. Click to view your income transactions.",
+        "spending": "Money spent across all accounts during this period. Click to view your spending transactions.",
+        "savingsRate": "Share of your income left over after spending this period."
+      }
+    },
+    "goals": {
+      "goal": "goal",
+      "title": "Goal Progress",
+      "titleShort": "Your Goal",
+      "remaining": "{{amount}} {{currency}} to go",
+      "ofTarget": "of {{target}} {{currency}}",
+      "remainingLabel": "Remaining",
+      "remainingTooltip": "Amount left to reach your target, at today's pace.",
+      "durationTooltip": "{{count}}-month goal",
+      "milestoneTooltip": "{{pct}}% milestone · {{amount}} {{currency}}",
+      "milestoneReachedTooltip": "Reached {{pct}}% · {{amount}} {{currency}}",
+      "empty": "No goal set yet. Add yours now to start tracking.",
+      "emptyTitle": "No active goal",
+      "addYours": "Add your goal",
+      "editTitle": "Edit goal",
+      "name": "Name",
+      "current": "Saved",
+      "target": "Target",
+      "newNamePlaceholder": "e.g. Home renovation",
+      "add": "Add goal",
+      "save": "Save goal",
+      "duration": "Goal duration (months)",
+      "monthsPlaceholder": "Months",
+      "onTrack": "On track",
+      "behindSchedule": "Behind schedule",
+      "completed": "Completed",
+      "completedTooltip": "You've reached 100% of your target.",
+      "onTrackTooltip": "Your current pace should get you to this goal by the projected date.",
+      "behindScheduleTooltip": "At your current pace, you may miss the projected completion date.",
+      "projectedCompletion": "Projected to finish {{date}}",
+      "congratsMessage": "Congratulations, you've reached your goal!",
+      "setNewGoal": "Set new savings goal",
+      "errors": {
+        "nameRequired": "Enter a name for this goal.",
+        "nameTooLong": "Name must be 20 characters or fewer.",
+        "targetInvalid": "Enter a target between {{min}} and {{max}}.",
+        "durationInvalid": "Enter a duration between {{min}} and {{max}} months."
+      },
+      "status": {
+        "reached": "Reached",
+        "next": "Next Up",
+        "locked": "Locked",
+        "reachedTooltip": "You've hit this milestone.",
+        "nextTooltip": "This is your next milestone.",
+        "lockedTooltip": "You haven't reached this milestone yet."
+      }
+    },
+    "budget": {
+      "title": "Budget Plan Split",
+      "drillDown": "View {{category}} transactions",
+      "over": "Over budget",
+      "allocated": "allocated",
+      "empty": "This plan has no categories yet.",
+      "editAllocations": "Edit allocations",
+      "changeTemplate": "Change plan template",
+      "changeTemplateTitle": "Choose a plan template",
+      "changeTemplateWarning": "Applying a template replaces every category and percentage in your current plan.",
+      "applyTemplate": "Apply template",
+      "allocationsNeedMore": "You need to allocate {{amount}}% more to continue",
+      "allocationsOverAllocated": "Over-allocated by {{amount}}%",
+      "allocationsFullyAllocated": "Fully allocated",
+      "allocatedOfTotal": "{{total}}% of 100% allocated",
+      "errors": {
+        "percentageRange": "Must be between 0 and 100 inclusive.",
+        "fixInvalidPercentages": "Fix the invalid percentages below to save."
+      },
+      "categoryNames": {
+        "needs": "Needs",
+        "wants": "Wants",
+        "savings": "Savings"
+      }
+    },
+    "noPlan": {
+      "title": "You don't have a plan yet",
+      "description": "Split your income across categories.",
+      "benefitGoal": "Track a savings goal",
+      "benefitBudget": "See where your money goes",
+      "cta": "Build a plan with the advisor"
+    },
+    "stability": {
+      "label": "Income stability",
+      "tooltip": "How consistent your income has been over the last 6 months.",
+      "stable": "Stable",
+      "variable": "Variable",
+      "unstable": "Unstable"
+    },
+    "accountsSummary": {
+      "label": "Active accounts",
+      "tooltip": "Number of linked bank accounts that are still active."
+    },
+    "recurringTotal": {
+      "label": "Est. recurring per month",
+      "tooltip": "Estimated total you pay each month across all detected recurring charges."
+    },
+    "topCategory": {
+      "label": "Top spend",
+      "tooltip": "The spending category with the highest total this period."
+    },
+    "categoryBreakdown": {
+      "title": "Top categories this month",
+      "empty": "No transactions yet this month."
+    },
+    "recentActivity": {
+      "transactionsTitle": "Recent Transactions",
+      "transactionsTooltip": "Go to Transactions to see your full transaction history.",
+      "statementsTitle": "Recent Statements",
+      "statementsTooltip": "Go to Bank Statements to see all your uploaded statements."
+    },
+    "recurringCharges": {
+      "title": "Recurring Charges",
+      "next": "Next {{date}}"
+    }
+  }
+}

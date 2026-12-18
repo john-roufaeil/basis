@@ -1,0 +1,152 @@
+{
+  "admin": {
+    "signIn": {
+      "title": "تسجيل دخول المشرفين",
+      "subtitle": "الدخول للموظفين الداخليين فقط.",
+      "submit": "تسجيل الدخول",
+      "badge": "بوابة المشرفين",
+      "notice": "حسابات المشرفين منفصلة عن حسابات العملاء وتخضع للمراقبة."
+    },
+    "dashboard": {
+      "title": "لوحة تحكم المشرفين",
+      "logout": "تسجيل الخروج"
+    },
+    "roles": {
+      "reviewer": "مراجع",
+      "super_admin": "مشرف عام"
+    },
+    "tabs": {
+      "categories": "الفئات",
+      "products": "المنتجات",
+      "templates": "قوالب خطط الادخار",
+      "issues": "البلاغات",
+      "feedback": "التقييمات"
+    },
+    "columns": {
+      "createdAt": "تاريخ الإنشاء",
+      "actions": "إجراءات",
+      "user": "المستخدم"
+    },
+    "yes": "نعم",
+    "pager": {
+      "range": "{{from}}–{{to}} من {{count}}",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية"
+    },
+    "categories": {
+      "add": "إضافة فئة",
+      "addTitle": "إضافة فئة",
+      "editTitle": "تعديل الفئة",
+      "deleteTitle": "حذف «{{name}}»؟",
+      "deleteMessage": "سيتم حذف الفئة نهائيًا. سيتم رفض الحذف إذا كانت هناك معاملات أو مخصصات ميزانية لا تزال تستخدمها.",
+      "empty": "لا توجد فئات بعد.",
+      "filterAll": "كل الأنواع",
+      "nameHint": "المعرّف الثابت الذي تستخدمه واجهة البرمجة بالكامل (بأحرف صغيرة، مثل \"housing\").",
+      "fallbackHint": "الفئة الاحتياطية للمعاملات غير القابلة للتصنيف (واحدة لكل نوع)",
+      "columns": {
+        "name": "المعرّف",
+        "label": "الاسم",
+        "type": "النوع",
+        "fallback": "احتياطية"
+      },
+      "types": {
+        "income": "دخل",
+        "expense": "مصروف"
+      }
+    },
+    "products": {
+      "add": "إضافة منتج",
+      "addTitle": "إضافة منتج",
+      "editTitle": "تعديل المنتج",
+      "deleteTitle": "حذف «{{name}}»؟",
+      "deleteMessage": "سيتم حذف المنتج وبيانات التوصيات الخاصة به نهائيًا. فكّر في تعطيله بدلًا من ذلك.",
+      "empty": "لا توجد منتجات بعد.",
+      "active": "مفعّل",
+      "inactive": "معطّل",
+      "filterStatus": {
+        "all": "كل الحالات",
+        "active": "المفعّل فقط",
+        "inactive": "المعطّل فقط"
+      },
+      "filterCategory": "تصفية حسب الفئة",
+      "activeHint": "مفعّل (يظهر في توصيات المستخدمين)",
+      "listHint": "قيم مفصولة بفواصل",
+      "openLink": "فتح رابط المنتج",
+      "problemStatements": "أوصاف الاحتياجات",
+      "problemStatementsHint": "واحد في كل سطر — نصوص تُستخدم لمطابقة هذا المنتج مع احتياجات المستخدمين. يمكن تحديدها عند الإنشاء فقط.",
+      "columns": {
+        "title": "العنوان",
+        "description": "الوصف",
+        "categories": "الفئات",
+        "tags": "الوسوم",
+        "active": "الحالة",
+        "externalLink": "رابط خارجي"
+      }
+    },
+    "templates": {
+      "add": "إضافة قالب",
+      "addTitle": "إضافة قالب خطة ادخار",
+      "editTitle": "تعديل قالب خطة الادخار",
+      "deleteTitle": "حذف «{{name}}»؟",
+      "deleteMessage": "سيتم حذف القالب نهائيًا. لن يظهر بعد ذلك كخيار لمن يقوم بالتسجيل.",
+      "empty": "لا توجد قوالب أولية بعد.",
+      "keyHint": "معرّف ثابت (أحرف، أرقام، شرطات، وشرطات سفلية). لا يمكن تغييره بعد الإنشاء.",
+      "selectCategory": "اختر فئة…",
+      "removeRow": "إزالة الفئة",
+      "addRow": "إضافة فئة",
+      "errors": {
+        "keyFormat": "يُسمح فقط بالأحرف والأرقام والشرطات والشرطات السفلية."
+      },
+      "columns": {
+        "key": "المعرّف",
+        "name": "الاسم",
+        "description": "الوصف",
+        "percentage": "النسبة"
+      }
+    },
+    "issues": {
+      "empty": "لا توجد بلاغات.",
+      "changeStatus": "تغيير حالة البلاغ",
+      "filterStatus": "تصفية حسب الحالة",
+      "filterAll": "كل الحالات",
+      "viewDetails": "عرض تفاصيل البلاغ",
+      "detailsTitle": "تفاصيل البلاغ",
+      "columns": {
+        "description": "الوصف",
+        "status": "الحالة",
+        "resolvedAt": "تاريخ الحل"
+      },
+      "statuses": {
+        "open": "مفتوح",
+        "in_review": "قيد المراجعة",
+        "resolved": "تم الحل",
+        "dismissed": "مرفوض"
+      }
+    },
+    "feedback": {
+      "empty": "لا توجد تقييمات بعد.",
+      "filterRating": "تصفية حسب التقييم",
+      "allRatings": "كل التقييمات",
+      "viewDetails": "عرض تفاصيل التقييم",
+      "detailsTitle": "تفاصيل التقييم",
+      "noComment": "لا يوجد تعليق.",
+      "columns": {
+        "rating": "التقييم",
+        "comment": "التعليق",
+        "target": "الموضوع"
+      }
+    },
+    "toast": {
+      "categoryCreated": "تم إنشاء الفئة",
+      "categoryUpdated": "تم تحديث الفئة",
+      "categoryDeleted": "تم حذف الفئة",
+      "productCreated": "تم إنشاء المنتج",
+      "productUpdated": "تم تحديث المنتج",
+      "productDeleted": "تم حذف المنتج",
+      "templateCreated": "تم إنشاء القالب",
+      "templateUpdated": "تم تحديث القالب",
+      "templateDeleted": "تم حذف القالب",
+      "issueUpdated": "تم تحديث حالة البلاغ"
+    }
+  }
+}

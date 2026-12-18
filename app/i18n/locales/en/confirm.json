@@ -1,0 +1,12 @@
+{
+  "confirm": {
+    "deleteTransactionTitle": "Delete this transaction?",
+    "deleteBankStatementTitle": "Delete this bank statement?",
+    "deleteGoalTitle": "Delete this goal?",
+    "deleteAccountTitle": "Delete this bank account?",
+    "deleteMessage": "This action cannot be undone.",
+    "delete": "Delete",
+    "deleteTransactionsTitle": "Delete {{count}} transactions?",
+    "deleteBankStatementsTitle": "Delete {{count}} bank statements?"
+  }
+}

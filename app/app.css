@@ -1,0 +1,1045 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: nbe-financial-advisor --default;
+}
+
+@theme {
+  --max-width-dashboard: 1440px;
+  --max-width-form: 640px;
+  --max-width-modal: 480px;
+  --spacing-app-inline: 1.5rem;
+
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-arabic: "Tajawal Fixed", ui-sans-serif, system-ui, sans-serif;
+}
+
+@font-face {
+  font-family: "Tajawal Fixed";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../node_modules/@fontsource/tajawal/files/tajawal-arabic-400-normal.woff2)
+    format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC,
+    U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03,
+    U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39,
+    U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54,
+    U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A,
+    U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B,
+    U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+  ascent-override: 64%;
+  descent-override: 36%;
+  line-gap-override: 20%;
+}
+
+@font-face {
+  font-family: "Tajawal Fixed";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../node_modules/@fontsource/tajawal/files/tajawal-arabic-500-normal.woff2)
+    format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC,
+    U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03,
+    U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39,
+    U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54,
+    U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A,
+    U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B,
+    U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+  ascent-override: 64%;
+  descent-override: 36%;
+  line-gap-override: 20%;
+}
+
+@font-face {
+  font-family: "Tajawal Fixed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../node_modules/@fontsource/tajawal/files/tajawal-arabic-700-normal.woff2)
+    format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC,
+    U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03,
+    U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39,
+    U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54,
+    U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A,
+    U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B,
+    U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+  ascent-override: 64%;
+  descent-override: 36%;
+  line-gap-override: 20%;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --spacing-app-inline: 2.5rem;
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  max-width: var(--max-width-dashboard);
+  padding-inline: 1rem;
+
+  @variant md {
+    padding-inline: 2rem;
+  }
+
+  @variant xl {
+    padding-inline: 3rem;
+  }
+}
+
+@plugin "daisyui/theme" {
+  name: "nbe-financial-advisor";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-primary: oklch(40% 0.05 155);
+  --color-primary-content: oklch(98% 0.01 155);
+
+  --color-secondary: oklch(80% 0.15 65);
+  --color-secondary-content: oklch(20% 0.02 65);
+
+  --color-accent: oklch(40% 0.02 250);
+  --color-accent-content: oklch(98% 0.01 155);
+
+  --color-neutral: oklch(25% 0.03 155);
+  --color-neutral-content: oklch(95% 0.01 155);
+
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97% 0 0);
+  --color-base-300: oklch(93% 0 0);
+  --color-base-content: oklch(20% 0.02 155);
+
+  --color-info: oklch(70% 0.12 220);
+  --color-info-content: oklch(20% 0.02 220);
+  --color-success: oklch(65% 0.15 145);
+  --color-success-content: oklch(95% 0.02 145);
+  --color-warning: oklch(80% 0.15 85);
+  --color-warning-content: oklch(20% 0.02 85);
+  --color-error: oklch(60% 0.18 25);
+  --color-error-content: oklch(97% 0.01 25);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+/* Double-clicking (or dragging) UI chrome shouldn't select its text — that's
+   a text-editor gesture, not something a dashboard's labels/buttons need to
+   support. Inputs/textareas/contenteditable opt back in since those are the
+   one place selecting text is the point. */
+body {
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  user-select: text;
+}
+
+/* Text selection highlight follows the active theme's primary color instead
+   of the browser default (black), which was invisible against dark-mode's
+   already-dark surfaces. --color-primary/-content flip with the theme (see
+   html.dark above), so this stays legible in both.
+
+   Wrapped in @layer utilities (not a bare top-level rule) specifically so a
+   more specific selector inside that same layer — e.g. ChatMessages.tsx's
+   `selection:bg-base-300 selection:text-base-content` on the user message
+   bubble, whose own resting colors ARE primary/primary-content and so need
+   a different selection color to stay visible — can actually win via normal
+   specificity. An unlayered rule beats EVERY layered rule regardless of
+   specificity (CSS cascade layers spec), which silently made that override
+   impossible before this was layered. */
+@layer utilities {
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+}
+
+html[data-a11y-font-scale] {
+  font-size: calc(100% * var(--a11y-font-scale, 1));
+}
+
+.a11y-panel {
+  /* Intentionally an absolute px value, not rem: `html[data-a11y-font-scale]` scales
+     the root font-size via --a11y-font-scale, so 1rem here would still balloon as the
+     user cranks the in-app scale slider. Browser-level zoom (WCAG 1.4.4) scales px too,
+     so this only opts out of the app's own font-scale feature, not browser zoom. */
+  font-size: 16px;
+}
+
+/* Accessibility trigger button: collapsed by default to a slim colored strip
+   so it doesn't sit as a bulky floating pill over page content, but the
+   *real* interactive box stays 24px wide (WCAG 2.2 SC 2.5.8 Target Size
+   Minimum) via the ::before below — an invisible hit zone that extends past
+   the painted strip so mouse/joystick/touch users don't need pixel-precision
+   to grab it. The button element itself never changes size/visibility/label,
+   only paint — so screen readers and keyboard nav see a normal, fully
+   described, always-focusable button regardless of this collapsed visual state.
+   No padding-inline override here: `.btn-square` already sets it to 0 so the
+   icon stays centered — re-declaring it on hover previously fought that rule
+   and squeezed the icon into a sliver of its real space. */
+.a11y-trigger {
+  overflow: visible;
+  /* Slightly slower on the way in/out than a generic UI hover, and an
+     ease-out curve, so it reads as a deliberate slide rather than a snap. */
+  transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.a11y-trigger::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 24px;
+  /* Invisible — purely an enlarged, easier-to-target hit zone layered over
+     and beyond the painted strip. */
+  background: transparent;
+}
+
+.a11y-trigger svg:not(.a11y-trigger-hint) {
+  opacity: 0;
+  /* Fades in after a beat so the icon doesn't pop in ahead of the strip
+     finishing its slide, and fades out first on the way back. */
+  transition:
+    opacity 0.2s ease 0.1s,
+    scale 0.2s ease 0.1s;
+  scale: 0.6;
+}
+
+/* A tiny chevron sits on the collapsed strip as a permanent "there's more
+   here" affordance — it's what's actually visible before any interaction,
+   unlike the full Accessibility icon above which only fades in on
+   hover/focus. Swaps out for that icon the moment the trigger expands. */
+.a11y-trigger-hint {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+.a11y-trigger:hover .a11y-trigger-hint,
+.a11y-trigger:focus-visible .a11y-trigger-hint,
+.a11y-trigger.a11y-trigger-open .a11y-trigger-hint {
+  opacity: 0;
+}
+
+/* Mouse hover OR keyboard focus (Tab) both expand it to its full labeled
+   size — :focus-visible fires on real keyboard focus, not on mouse-driven
+   focus, so clicking doesn't awkwardly "stick" it open. `a11y-trigger-open`
+   (set from React while the panel is open) keeps it expanded even once the
+   pointer leaves and focus moves into the panel, so it doesn't collapse to
+   a sliver right next to the open panel it triggered. */
+.a11y-trigger:hover,
+.a11y-trigger:focus-visible,
+.a11y-trigger.a11y-trigger-open {
+  width: var(--size, 2.5rem);
+  min-width: var(--size, 2.5rem);
+}
+
+.a11y-trigger:hover svg,
+.a11y-trigger:focus-visible svg,
+.a11y-trigger.a11y-trigger-open svg {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a11y-trigger {
+    transition: none;
+  }
+}
+
+/* Crossfade the whole page between light/dark instead of an instant swap,
+   via the View Transitions API (Chromium/Safari) — see applyTheme() in
+   use-theme-store.ts, which starts the transition and falls back to a plain
+   class swap (still smooth via the html/body/.card/etc. `transition` rules
+   above) on browsers that don't support it, or when the user has reduced
+   motion enabled. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+  /* Primary: same brand hue as light mode, matched to the same lightness/chroma
+     intensity as --color-error above so every semantic accent reads with the
+     same weight instead of primary looking washed out next to a punchy red. */
+  /* Primary & Secondary (Identity kept consistent) */
+  --color-primary: oklch(65% 0.1 155);
+  --color-primary-content: oklch(15% 0.02 155);
+  --color-secondary: oklch(75% 0.15 65);
+  --color-secondary-content: oklch(20% 0.02 65);
+  --color-accent: oklch(70% 0.04 235);
+  --color-accent-content: oklch(15% 0.01 235);
+
+  /* Neutral: Softened for borders and subtle elements */
+  --color-neutral: oklch(35% 0.02 155);
+  --color-neutral-content: oklch(92% 0.01 155);
+
+  /* Base: Elevated from deep black to a soft, rich slate */
+  --color-base-100: oklch(24% 0.015 155);
+  --color-base-200: oklch(28% 0.015 155);
+  --color-base-300: oklch(32% 0.015 155);
+  --color-base-content: oklch(96% 0.01 155);
+
+  /* Semantic Colors: Adjusted for dark mode text readability */
+  --color-info: oklch(78% 0.1 220);
+  --color-info-content: oklch(20% 0.02 220);
+  --color-success: oklch(72% 0.12 145);
+  --color-success-content: oklch(15% 0.02 145);
+  --color-warning: oklch(82% 0.12 85);
+  --color-warning-content: oklch(20% 0.02 85);
+
+  /* Error: Lighter and less saturated to read clearly as text on dark backgrounds */
+  --color-error: oklch(78% 0.12 25);
+  --color-error-content: oklch(20% 0.02 25);
+}
+
+html.dark .btn:hover:not(:disabled) {
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.6);
+}
+
+/* The bank logo is a transparent PNG designed for a light background — on
+   dark slate surfaces it loses its edges, so in dark mode it sits on an
+   off-white rounded card; in light mode the background stays transparent
+   since the page behind it is already light. The padding/radius stay
+   identical across both themes (only the color changes) so toggling dark
+   mode never resizes the logo — box-sizing: border-box means padding eats
+   into the image's own width/height, so it has to be constant across themes
+   to avoid the logo visibly shrinking/growing when the theme switches. */
+img[src="/logo.webp"] {
+  background-color: transparent;
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+}
+
+html.dark img[src="/logo.webp"] {
+  background-color: oklch(88.338% 0.00711 248.231);
+}
+
+/* Muted text (text-base-content/NN, used everywhere for labels/hints/timestamps)
+   is an opacity cut into --color-base-content. On the light theme's near-white
+   base that still reads fine even at 30-50%, but against dark mode's charcoal
+   surfaces the same cut becomes low-contrast, hard-to-read grey. Raise the
+   effective mix percentage per bucket so secondary text stays legible without
+   changing the visual hierarchy (still dimmer than full-strength text). */
+html.dark [class*="text-base-content/20"] {
+  color: color-mix(in oklab, var(--color-base-content) 45%, transparent);
+}
+
+html.dark [class*="text-base-content/30"] {
+  color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
+}
+
+html.dark [class*="text-base-content/40"] {
+  color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+}
+
+html.dark [class*="text-base-content/50"] {
+  color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+}
+
+html.dark [class*="text-base-content/60"] {
+  color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+html.dark [class*="text-base-content/70"] {
+  color: color-mix(in oklab, var(--color-base-content) 85%, transparent);
+}
+
+html.dark [class*="text-base-content/80"] {
+  color: color-mix(in oklab, var(--color-base-content) 90%, transparent);
+}
+
+/* Smooth, low-strain crossfade between light/dark palettes instead of an
+   instant flip — scoped to color-bearing properties only so layout/hover
+   transforms elsewhere aren't affected. Respects the reduced-motion override
+   below, same as every other animation in this file.
+
+   Only for browsers WITHOUT the View Transitions API: on browsers that do
+   support it (Chromium/Safari), applyTheme() already crossfades the whole
+   page via ::view-transition-old/new(root) above. Running this per-element
+   transition at the same time as that screenshot crossfade double-animates
+   every surface — the two finish at different times, which reads as lag,
+   and border-color lands last, flashing visibly after the crossfade ends. */
+@supports not (selector(::view-transition-old(root))) {
+  html,
+  body,
+  .btn,
+  .card,
+  .navbar,
+  aside,
+  header,
+  .modal-box,
+  .badge,
+  .input,
+  .select,
+  .textarea,
+  [class*="bg-base-"],
+  [class*="text-base-"],
+  [class*="border-base-"] {
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+}
+
+/* High contrast is black-on-white in light mode, but flips to white-on-black
+   under html.dark below — otherwise enabling it while in dark mode would
+   force the page back to a white background, which is neither "dark mode"
+   nor actually higher-contrast for someone who picked dark for light
+   sensitivity reasons. */
+html.a11y-high-contrast:not(.dark) {
+  --color-primary: oklch(0% 0 0);
+  --color-primary-content: oklch(100% 0 0);
+
+  --color-secondary: oklch(0% 0 0);
+  --color-secondary-content: oklch(100% 0 0);
+
+  --color-accent: oklch(0% 0 0);
+  --color-accent-content: oklch(100% 0 0);
+
+  --color-neutral: oklch(0% 0 0);
+  --color-neutral-content: oklch(100% 0 0);
+
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(100% 0 0);
+  --color-base-300: oklch(100% 0 0);
+  --color-base-content: oklch(0% 0 0);
+
+  --color-info: oklch(0% 0 0);
+  --color-info-content: oklch(100% 0 0);
+  --color-success: oklch(0% 0 0);
+  --color-success-content: oklch(100% 0 0);
+  --color-warning: oklch(0% 0 0);
+  --color-warning-content: oklch(100% 0 0);
+  --color-error: oklch(0% 0 0);
+  --color-error-content: oklch(100% 0 0);
+}
+
+html.dark.a11y-high-contrast {
+  --color-primary: oklch(100% 0 0);
+  --color-primary-content: oklch(0% 0 0);
+
+  --color-secondary: oklch(100% 0 0);
+  --color-secondary-content: oklch(0% 0 0);
+
+  --color-accent: oklch(100% 0 0);
+  --color-accent-content: oklch(0% 0 0);
+
+  --color-neutral: oklch(100% 0 0);
+  --color-neutral-content: oklch(0% 0 0);
+
+  --color-base-100: oklch(0% 0 0);
+  --color-base-200: oklch(0% 0 0);
+  --color-base-300: oklch(0% 0 0);
+  --color-base-content: oklch(100% 0 0);
+
+  --color-info: oklch(100% 0 0);
+  --color-info-content: oklch(0% 0 0);
+  --color-success: oklch(100% 0 0);
+  --color-success-content: oklch(0% 0 0);
+  --color-warning: oklch(100% 0 0);
+  --color-warning-content: oklch(0% 0 0);
+  --color-error: oklch(100% 0 0);
+  --color-error-content: oklch(0% 0 0);
+}
+
+html.a11y-high-contrast * {
+  text-shadow: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+html.a11y-high-contrast [class*="from-primary"] {
+  background-color: var(--color-primary) !important;
+}
+
+html.a11y-high-contrast [class*="from-secondary"] {
+  background-color: var(--color-secondary) !important;
+}
+
+html.a11y-high-contrast [class*="from-accent"] {
+  background-color: var(--color-accent) !important;
+}
+
+html.a11y-high-contrast [class*="from-neutral"] {
+  background-color: var(--color-neutral) !important;
+}
+
+html.a11y-high-contrast [class*="text-base-content/"],
+html.a11y-high-contrast [class*="text-primary/"],
+html.a11y-high-contrast [class*="text-secondary/"],
+html.a11y-high-contrast [class*="text-accent/"] {
+  color: var(--color-base-content) !important;
+}
+
+html.a11y-high-contrast :is(.btn, .card, .input, .select, .textarea, .badge, .alert) {
+  border-width: 2px !important;
+  border-color: var(--color-base-content) !important;
+}
+
+html.a11y-high-contrast
+  :is(a, button, [role="button"], input, select, textarea):focus-visible {
+  outline: 3px solid var(--color-base-content) !important;
+  outline-offset: 2px !important;
+}
+
+html.a11y-high-contrast img {
+  filter: contrast(200%);
+}
+
+@media (forced-colors: active) {
+  img {
+    forced-color-adjust: auto;
+    filter: contrast(200%);
+  }
+}
+
+/* date/time inputs render their internal fields+icon in a fixed LTR layout with
+   built-in spacing; right-aligning them shoves the icon flush against the text. */
+html[dir="rtl"] input:not([type="date"], [type="time"]) {
+  text-align: right;
+}
+
+/* Directional icons (arrows, chevrons, etc.) mirror in RTL so they still point
+   the correct reading direction. Pass data-no-flip on an icon to opt it out
+   (e.g. icons with inherent meaning that isn't direction-relative). */
+html[dir="rtl"] svg.lucide:not([data-no-flip]) {
+  transform: scaleX(-1);
+}
+
+.numerals {
+  font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  unicode-bidi: isolate;
+}
+
+/* Direction set via the --step-enter-x custom property (positive = from end, negative = from start). */
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--step-enter-x, 16px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes a11y-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+html[dir="rtl"] .animate-a11y-panel-in {
+  animation-name: a11y-panel-in-rtl;
+}
+
+@keyframes a11y-panel-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(8px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-a11y-panel-in {
+  animation: a11y-panel-in 0.15s ease-out;
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Applied once per mount to static page content and loading skeletons — fades in
+   while sliding up a touch. */
+.animate-entry {
+  animation: fade-slide-up 0.3s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* For dynamic data swapping in over its skeleton: fade only, no movement, so the
+   content settles in place instead of re-sliding after the skeleton already did. */
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+
+/* Native <select> elements default to an arrow cursor in most browsers even
+   though they're clickable dropdowns — force the hand cursor so they read as
+   interactive like every other control. */
+.select {
+  cursor: pointer;
+}
+
+/* Buttons and daisyUI's own toggle/checkbox controls get a snappy-but-not-instant
+   transition on hover/active/checked state changes instead of an abrupt snap. */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    filter 0.15s ease;
+}
+
+.btn:disabled,
+.btn[disabled] {
+  cursor: not-allowed;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.25);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+  filter: brightness(0.92);
+}
+
+/* Expanding fill spawned at the click point by useButtonRipple(), an app-wide
+   "this registered" cue. `currentColor` keeps it readable against any button
+   variant (light ripple on filled buttons, dark ripple on ghost/outline ones)
+   without hardcoding per-variant colors. */
+.btn-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.25;
+  scale: 0;
+  pointer-events: none;
+  animation: btn-ripple 0.5s ease-out;
+}
+
+@keyframes btn-ripple {
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+/* Any icon inside a button gets a small lift + pop on hover so icon buttons feel
+   responsive. Uses the standalone `scale`/`translate` properties (not `transform`)
+   so it composes with the RTL mirror flip above, which owns `transform`. */
+.btn svg {
+  transition:
+    scale 0.2s ease,
+    translate 0.2s ease;
+}
+
+.btn:hover svg {
+  scale: 1.15;
+  translate: 0 -1px;
+}
+
+.btn:active svg {
+  scale: 1;
+  translate: 0;
+}
+
+/* Delete buttons' bin icon shakes on hover as an extra "careful, destructive"
+   cue. Uses the standalone `rotate` property so it layers on top of the
+   lift/pop above (which owns `scale`/`translate`) and the RTL mirror flip
+   (which owns `transform`) without any of the three clobbering another. */
+@keyframes icon-shake {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  20% {
+    rotate: -12deg;
+  }
+
+  40% {
+    rotate: 10deg;
+  }
+
+  60% {
+    rotate: -8deg;
+  }
+
+  80% {
+    rotate: 6deg;
+  }
+}
+
+.btn:hover svg.lucide-trash-2 {
+  animation: icon-shake 0.4s ease;
+}
+
+/* Bell "ring" cue when the notifications trigger is clicked — rotates around
+   the top of the icon (not its center) so it reads as a swing, not a spin. */
+@keyframes bell-ring {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+
+  15% {
+    rotate: 14deg;
+  }
+
+  30% {
+    rotate: -12deg;
+  }
+
+  45% {
+    rotate: 9deg;
+  }
+
+  60% {
+    rotate: -6deg;
+  }
+
+  75% {
+    rotate: 3deg;
+  }
+}
+
+.btn:hover svg.lucide-bell {
+  transform-origin: top center;
+  animation: bell-ring 0.5s ease;
+}
+
+.toggle,
+.checkbox {
+  transition: all 0.2s ease;
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Chat bubbles (user + assistant) ease in as a whole — avatar, text, and timestamp
+   together — instead of the text popping in ahead of everything else around it. */
+.animate-message-in {
+  animation: message-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Flashed on a user message bubble when QuestionsNav scrolls to it, so the
+   destination of the jump is unambiguous even though it already sits at the
+   scroll target. Ring-based (not a literal background swap) so it reads
+   clearly on top of the bubble's own bg-primary in both themes. */
+@keyframes message-highlight {
+  0% {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-warning) 70%, transparent);
+  }
+
+  70% {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-warning) 70%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+
+.animate-message-highlight {
+  animation: message-highlight 1.6s ease-out both;
+}
+
+/* Assistant chat replies (see MarkdownText.tsx) — the advisor's LLM output is
+   markdown (headings, lists, tables, bold figures), so this covers what it
+   actually produces rather than pulling in @tailwindcss/typography's full,
+   more opinionated reset. Built on the same --color-* tokens as the rest of
+   the app, so it tracks the active theme (including html.dark) for free —
+   no separate dark-mode block needed. Logical properties (*-inline-start)
+   so it also flips correctly under html[dir="rtl"]. */
+.md-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+.md-content > *:first-child {
+  margin-top: 0;
+}
+
+.md-content > *:last-child {
+  margin-bottom: 0;
+}
+
+.md-content p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.md-content h1,
+.md-content h2,
+.md-content h3,
+.md-content h4 {
+  margin: 0.3em 0 0.1em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.md-content h1 {
+  font-size: 1.25em;
+}
+
+.md-content h2 {
+  font-size: 1.15em;
+}
+
+.md-content h3 {
+  font-size: 1.05em;
+}
+
+.md-content h4 {
+  font-size: 1em;
+}
+
+.md-content ul,
+.md-content ol {
+  margin: 0;
+  padding-inline-start: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+
+.md-content ul {
+  list-style: disc;
+}
+
+.md-content ol {
+  list-style: decimal;
+}
+
+.md-content li > p {
+  margin: 0;
+}
+
+.md-content a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.md-content strong {
+  font-weight: 600;
+}
+
+.md-content blockquote {
+  margin: 0;
+  padding-inline-start: 0.75em;
+  border-inline-start: 2px solid var(--color-base-300);
+  color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+}
+
+.md-content hr {
+  border: none;
+  border-top: 1px solid var(--color-base-300);
+  margin: 0.25em 0;
+}
+
+.md-content code {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", monospace;
+  font-size: 0.875em;
+  background: var(--color-base-300);
+  padding: 0.15em 0.4em;
+  border-radius: 0.3em;
+}
+
+.md-content pre {
+  margin: 0;
+  padding: 0.75em 1em;
+  border-radius: 0.5em;
+  background: var(--color-base-300);
+  overflow-x: auto;
+}
+
+.md-content pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.8125em;
+}
+
+.md-content table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  width: max-content;
+  max-width: 100%;
+  font-size: 0.9em;
+}
+
+.md-content th,
+.md-content td {
+  border: 1px solid var(--color-base-300);
+  padding: 0.4em 0.6em;
+  text-align: start;
+}
+
+.md-content th {
+  background: var(--color-base-200);
+  font-weight: 600;
+}
+
+/* Strip away layout-breaking native input spin buttons cross-browser */
+.no-spin-buttons::-webkit-outer-spin-button,
+.no-spin-buttons::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-spin-buttons[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* One consistent size for every modal: a shared max width, and a height capped at
+   three-quarters of the viewport (its own overflow-y auto keeps taller content
+   scrollable inside the box). */
+.modal-box {
+  max-width: var(--max-width-modal);
+  max-height: 75vh;
+}
+
+/* When a newer modal stacks on top, tuck the older one(s) back a touch for depth.
+   daisyUI animates .modal-box via the `scale` property, so this transitions for
+   free. The `modal-stacked-below` class is toggled by useStackedModals(). */
+.modal.modal-stacked-below .modal-box {
+  scale: 0.95;
+}
+
+/* react-phone-number-input's own style.css lays out the flag/select/input, but
+   looks like a plain HTML control next to daisyUI's `.input.input-bordered`
+   fields. AccountStep puts those two classes on the `.PhoneInput` wrapper
+   itself, so these compound selectors (2-3 classes) out-specificity the
+   library's plain single-class rules regardless of stylesheet import order,
+   making it read as just another bordered input. */
+.PhoneInput.input {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.PhoneInput.input .PhoneInputCountry {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+.PhoneInput.input .PhoneInputCountryIcon {
+  width: 1.25rem;
+  box-shadow: none;
+}
+
+.PhoneInput.input .PhoneInputCountrySelectArrow {
+  opacity: 0.5;
+}
+
+.PhoneInput.input .PhoneInputInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Honour the OS "reduce motion" setting: collapse entry/toast/message animations
+   and looping skeleton pulses to a near-instant, single frame so nothing moves,
+   fades, or throbs for motion-sensitive users. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "chat": "Advisor",
+    "profile": "Profile",
+    "profileSubtitle": "Manage your personal and financial details",
+    "viewProfile": "View profile",
+    "menu": "Open menu",
+    "notifications": "Notifications",
+    "skipToMainContent": "Skip to main content",
+    "skipToNavigation": "Skip to navigation"
+  }
+}

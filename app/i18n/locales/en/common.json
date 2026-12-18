@@ -1,0 +1,186 @@
+{
+  "common": {
+    "search": "Search...",
+    "noResults": "No results found.",
+    "loading": "Loading...",
+    "loadError": "Sorry, something went wrong. Please try again.",
+    "retry": "Retry",
+    "replan": "Chat with advisor",
+    "dateFrom": "From",
+    "dateTo": "To",
+    "clearFilters": "Clear filters",
+    "category": "Category",
+    "allCategories": "All categories",
+    "account": "Account",
+    "allAccounts": "All accounts",
+    "source": "Source",
+    "allSources": "All sources",
+    "transactionSource": {
+      "statement": "From statement",
+      "manual": "Manual",
+      "synced": "Synced"
+    },
+    "recurringOnly": "Recurring only",
+    "completeProfile": {
+      "title": "Welcome aboard!",
+      "description": "Let's finish setting up your profile — a couple of quick details help us tailor your budget and advice.",
+      "required": "This step is required to continue."
+    },
+    "categories": {
+      "housing": "Housing & Utilities",
+      "food": "Food & Groceries",
+      "transport": "Transport",
+      "savings": "Savings",
+      "lifestyle": "Lifestyle",
+      "other": "Other"
+    },
+    "incomeCategories": {
+      "salary": "Salary",
+      "transfers_in": "Transfers In",
+      "freelance": "Freelance",
+      "investment": "Investment",
+      "gift": "Gift",
+      "other_income": "Income"
+    },
+    "filtersLabel": "Filters",
+    "selection": {
+      "count": "{{count}} selected"
+    },
+    "amountMin": "Min amount",
+    "amountMax": "Max amount",
+    "sort": {
+      "dateAsc": "Oldest first",
+      "dateDesc": "Newest first"
+    },
+    "filters": {
+      "all": "All",
+      "income": "Income",
+      "expense": "Expense",
+      "pdf": "PDF",
+      "image": "Image",
+      "doc": "Doc",
+      "uploaded": "Uploaded",
+      "extracted": "Extracted",
+      "normalized": "Awaiting review",
+      "approved": "Approved"
+    },
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next",
+      "page": "Page {{page}} of {{totalPages}}",
+      "goToPage": "Go to page {{page}}",
+      "perPage": "{{count}} / page"
+    },
+    "addAccount": {
+      "title": "Add Bank Account",
+      "add": "Add Bank Account",
+      "connecting": "Connecting your account…",
+      "accountType": "Account type",
+      "accountTypes": {
+        "checking": "Checking",
+        "savings": "Savings",
+        "salary": "Salary",
+        "business": "Business"
+      },
+      "currency": "Currency",
+      "bank": "Bank",
+      "bankPlaceholder": "Select a bank",
+      "bankSearchPlaceholder": "Search banks...",
+      "addCustomBank": "Add \"{{name}}\" as a new bank",
+      "accountNumber": "Account number",
+      "accountNumberConfirm": "Confirm account number",
+      "accountNumberPlaceholder": "1234567890123456",
+      "errors": {
+        "bankRequired": "Select or add a bank.",
+        "accountNumberInvalid": "Enter your full account number ({{min}}–{{max}} digits).",
+        "accountNumberMismatch": "Account numbers don't match."
+      }
+    },
+    "verifyEmail": {
+      "message": "Verify your email address to secure your account.",
+      "send": "Send verification email"
+    },
+    "sections": {
+      "personal": {
+        "title": "Personal & financial details"
+      },
+      "errors": {
+        "phoneRequired": "Enter your phone number.",
+        "phoneInvalid": "Use international format, for example +201001234567.",
+        "nameRequired": "Enter your name.",
+        "nameInvalid": "Name can only contain letters and spaces.",
+        "incomeNegative": "Monthly income can't be negative."
+      },
+      "profile": {
+        "title": "Personal information",
+        "fields": {
+          "fullName": "Full name",
+          "fullNamePlaceholder": "e.g. Amina El-Sayed",
+          "id": "User ID",
+          "dob": "Date of birth",
+          "nationalId": "National ID"
+        }
+      },
+      "contact": {
+        "title": "Contact",
+        "fields": {
+          "email": "Email",
+          "phone": "Phone",
+          "phonePlaceholder": "e.g. 01001234567"
+        }
+      },
+      "financial": {
+        "title": "Financial information",
+        "fields": {
+          "employmentStatus": "Employment status",
+          "monthlyIncome": "Monthly income",
+          "monthlyIncomePlaceholder": "e.g. 5000.00",
+          "incomeSteadiness": "Income steadiness",
+          "riskTolerance": "Risk tolerance",
+          "dependentsCount": "Number of dependents",
+          "dependentsCountPlaceholder": "e.g. 2"
+        }
+      },
+      "accounts": {
+        "title": "Bank accounts",
+        "empty": "No linked bank accounts yet.",
+        "error": "Couldn't load your bank accounts. Please try again.",
+        "inactive": "Inactive",
+        "active": "Active",
+        "synced": "Synced",
+        "syncedTooltip": "Synced automatically from your linked bank — balance and transactions are read-only.",
+        "manual": "Manual",
+        "detail": {
+          "title": "Account details",
+          "accountNumber": "Account number",
+          "accountType": "Account type",
+          "currency": "Currency",
+          "balance": "Balance",
+          "status": "Status",
+          "linkType": "Link type",
+          "externalAccountId": "Provider reference",
+          "addedOn": "Added on",
+          "remove": "Delete account"
+        }
+      },
+      "preferences": {
+        "title": "Preferences",
+        "groups": {
+          "dateTime": "Date & time",
+          "numbers": "Numbers",
+          "display": "Language & theme"
+        }
+      }
+    },
+    "view": {
+      "toggleLabel": "View mode",
+      "list": "List view",
+      "grid": "Grid view"
+    },
+    "density": {
+      "toggleLabel": "List density",
+      "comfortable": "Comfortable",
+      "compact": "Compact"
+    }
+  }
+}

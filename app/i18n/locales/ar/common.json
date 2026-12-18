@@ -1,0 +1,186 @@
+{
+  "common": {
+    "search": "بحث...",
+    "noResults": "لا توجد نتائج.",
+    "loading": "جارٍ التحميل...",
+    "loadError": "نأسف، حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "retry": "إعادة المحاولة",
+    "replan": "تحدث مع المستشار",
+    "dateFrom": "من",
+    "dateTo": "إلى",
+    "clearFilters": "مسح الفلاتر",
+    "category": "الفئة",
+    "allCategories": "كل الفئات",
+    "account": "الحساب",
+    "allAccounts": "كل الحسابات",
+    "source": "المصدر",
+    "allSources": "كل المصادر",
+    "transactionSource": {
+      "statement": "من كشف حساب",
+      "manual": "يدوي",
+      "synced": "متزامن"
+    },
+    "recurringOnly": "المتكررة فقط",
+    "completeProfile": {
+      "title": "أهلاً بك!",
+      "description": "لنكمل إعداد ملفك الشخصي — بضعة تفاصيل سريعة تساعدنا على تخصيص ميزانيتك ونصائحك.",
+      "required": "هذه الخطوة مطلوبة للمتابعة."
+    },
+    "categories": {
+      "housing": "السكن والمرافق",
+      "food": "الطعام والبقالة",
+      "transport": "المواصلات",
+      "savings": "المدخرات",
+      "lifestyle": "نمط الحياة",
+      "other": "أخرى"
+    },
+    "incomeCategories": {
+      "salary": "راتب",
+      "transfers_in": "تحويلات واردة",
+      "freelance": "عمل حر",
+      "investment": "استثمار",
+      "gift": "هدية",
+      "other_income": "دخل"
+    },
+    "filtersLabel": "الفلاتر",
+    "selection": {
+      "count": "تم تحديد {{count}}"
+    },
+    "amountMin": "الحد الأدنى للمبلغ",
+    "amountMax": "الحد الأقصى للمبلغ",
+    "sort": {
+      "dateAsc": "الأقدم أولاً",
+      "dateDesc": "الأحدث أولاً"
+    },
+    "filters": {
+      "all": "الكل",
+      "income": "دخل",
+      "expense": "مصروف",
+      "pdf": "PDF",
+      "image": "صورة",
+      "doc": "مستند",
+      "uploaded": "تم الرفع",
+      "extracted": "تم الاستخراج",
+      "normalized": "بانتظار المراجعة",
+      "approved": "معتمد"
+    },
+    "pagination": {
+      "prev": "السابق",
+      "next": "التالي",
+      "page": "صفحة {{page}} من {{totalPages}}",
+      "goToPage": "الانتقال إلى صفحة {{page}}",
+      "perPage": "{{count}} / صفحة"
+    },
+    "addAccount": {
+      "title": "إضافة حساب بنكي",
+      "add": "إضافة حساب بنكي",
+      "connecting": "جارٍ ربط حسابك…",
+      "accountType": "نوع الحساب",
+      "accountTypes": {
+        "checking": "حساب جاري",
+        "savings": "حساب توفير",
+        "salary": "حساب راتب",
+        "business": "حساب أعمال"
+      },
+      "currency": "العملة",
+      "bank": "البنك",
+      "bankPlaceholder": "اختر بنكًا",
+      "bankSearchPlaceholder": "ابحث عن بنك...",
+      "addCustomBank": "إضافة \"{{name}}\" كبنك جديد",
+      "accountNumber": "رقم الحساب",
+      "accountNumberConfirm": "تأكيد رقم الحساب",
+      "accountNumberPlaceholder": "1234567890123456",
+      "errors": {
+        "bankRequired": "اختر بنكًا أو أضف واحدًا.",
+        "accountNumberInvalid": "أدخل رقم حسابك كاملًا (من {{min}} إلى {{max}} رقمًا).",
+        "accountNumberMismatch": "أرقام الحساب غير متطابقة."
+      }
+    },
+    "verifyEmail": {
+      "message": "تحقق من بريدك الإلكتروني لتأمين حسابك.",
+      "send": "إرسال بريد التحقق"
+    },
+    "sections": {
+      "personal": {
+        "title": "البيانات الشخصية والمالية"
+      },
+      "errors": {
+        "phoneRequired": "أدخل رقم هاتفك.",
+        "phoneInvalid": "استخدم الصيغة الدولية، مثل +201001234567.",
+        "nameRequired": "أدخل اسمك.",
+        "nameInvalid": "يجب أن يحتوي الاسم على حروف ومسافات فقط.",
+        "incomeNegative": "لا يمكن أن يكون الدخل الشهري سالبًا."
+      },
+      "profile": {
+        "title": "المعلومات الشخصية",
+        "fields": {
+          "fullName": "الاسم الكامل",
+          "fullNamePlaceholder": "مثال: أمينة السيد",
+          "id": "معرف المستخدم",
+          "dob": "تاريخ الميلاد",
+          "nationalId": "الرقم القومي"
+        }
+      },
+      "contact": {
+        "title": "التواصل",
+        "fields": {
+          "email": "البريد الإلكتروني",
+          "phone": "الهاتف",
+          "phonePlaceholder": "مثال: 01001234567"
+        }
+      },
+      "financial": {
+        "title": "المعلومات المالية",
+        "fields": {
+          "employmentStatus": "الحالة الوظيفية",
+          "monthlyIncome": "الدخل الشهري",
+          "monthlyIncomePlaceholder": "مثال: 5000.00",
+          "incomeSteadiness": "استقرار الدخل",
+          "riskTolerance": "تحمل المخاطر",
+          "dependentsCount": "عدد المعالين",
+          "dependentsCountPlaceholder": "مثال: 2"
+        }
+      },
+      "accounts": {
+        "title": "الحسابات البنكية",
+        "empty": "لا توجد حسابات بنكية مرتبطة بعد.",
+        "error": "تعذّر تحميل حساباتك البنكية. حاول مرة أخرى.",
+        "inactive": "غير نشط",
+        "active": "نشط",
+        "synced": "متزامن",
+        "syncedTooltip": "تتم مزامنته تلقائيًا من بنكك المرتبط — الرصيد والمعاملات للقراءة فقط.",
+        "manual": "يدوي",
+        "detail": {
+          "title": "تفاصيل الحساب",
+          "accountNumber": "رقم الحساب",
+          "accountType": "نوع الحساب",
+          "currency": "العملة",
+          "balance": "الرصيد",
+          "status": "الحالة",
+          "linkType": "نوع الربط",
+          "externalAccountId": "مرجع مزود الخدمة",
+          "addedOn": "تمت الإضافة في",
+          "remove": "حذف الحساب"
+        }
+      },
+      "preferences": {
+        "title": "التفضيلات",
+        "groups": {
+          "dateTime": "التاريخ والوقت",
+          "numbers": "الأرقام",
+          "display": "اللغة والمظهر"
+        }
+      }
+    },
+    "view": {
+      "toggleLabel": "وضع العرض",
+      "list": "عرض قائمة",
+      "grid": "عرض شبكة"
+    },
+    "density": {
+      "toggleLabel": "كثافة القائمة",
+      "comfortable": "مريح",
+      "compact": "مضغوط"
+    }
+  }
+}

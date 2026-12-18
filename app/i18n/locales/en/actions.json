@@ -1,0 +1,29 @@
+{
+  "actions": {
+    "submit": "Submit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "skip": "Skip",
+    "back": "Back",
+    "goHome": "Go to home",
+    "goToSignIn": "Go to sign in",
+    "upload": "Upload",
+    "delete": "Delete {{name}}",
+    "done": "Done",
+    "close": "Close",
+    "edit": "Edit",
+    "clear": "Clear",
+    "remove": "Remove",
+    "viewDetails": "View details for {{name}}",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "increase": "Increase {{name}}",
+    "decrease": "Decrease {{name}}",
+    "yes": "Yes",
+    "no": "No",
+    "selectAll": "Select all {{count}}",
+    "deselectAll": "Deselect all",
+    "deleteSelected": "Delete selected"
+  }
+}

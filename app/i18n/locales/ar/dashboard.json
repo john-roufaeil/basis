@@ -1,0 +1,178 @@
+{
+  "dashboard": {
+    "placeholder": "عناصر لوحة التحكم ستكون هنا.",
+    "subtitle": "لمحة عن أموالك هذا الشهر.",
+    "subtitlePeriods": {
+      "thisMonth": "لمحة عن أموالك هذا الشهر.",
+      "lastMonth": "لمحة عن أموالك الشهر الماضي.",
+      "last3Months": "لمحة عن أموالك خلال آخر 3 أشهر.",
+      "thisYear": "لمحة عن أموالك هذه السنة.",
+      "last5Years": "لمحة عن أموالك خلال آخر 5 سنوات."
+    },
+    "sections": {
+      "keyFigures": "الأرقام الرئيسية",
+      "quickInsights": "لمحة سريعة",
+      "yourPlan": "هدفك"
+    },
+    "askAdvisor": "اسأل المستشار",
+    "addItem": "إضافة عنصر جديد",
+    "hideBalances": "إخفاء الأرصدة",
+    "showBalances": "إظهار الأرصدة",
+    "dataSource": {
+      "title": "مصدر البيانات",
+      "mock": "بيانات تجريبية",
+      "backend": "بيانات مباشرة"
+    },
+    "toolbar": {
+      "period": "الفترة",
+      "periods": {
+        "thisMonth": "هذا الشهر",
+        "lastMonth": "الشهر الماضي",
+        "last3Months": "3 أشهر",
+        "thisYear": "هذه السنة",
+        "last5Years": "5 سنوات"
+      },
+      "account": "الحساب",
+      "allAccounts": "كل الحسابات",
+      "customize": "تخصيص",
+      "reset": "إعادة الضبط الافتراضي",
+      "cards": {
+        "stats": "الأرقام الرئيسية",
+        "insights": "رؤى سريعة",
+        "goal": "تقدم الهدف",
+        "budget": "توزيع الميزانية",
+        "activity": "النشاط الأخير",
+        "anomalies": "الحالات غير المعتادة",
+        "recurringCharges": "الرسوم المتكررة",
+        "investmentPlans": "خطط الاستثمار"
+      }
+    },
+    "stats": {
+      "balance": "الرصيد الإجمالي",
+      "income": "الدخل",
+      "spending": "المصروفات",
+      "savingsRate": "معدل الادخار",
+      "vsLastMonth": "مقارنة بالشهر الماضي",
+      "vsPreviousPeriod": "مقارنة بالفترة السابقة",
+      "drillDown": "عرض معاملات {{stat}}",
+      "tooltips": {
+        "balance": "الرصيد الإجمالي عبر جميع حساباتك المرتبطة، الآن.",
+        "income": "الأموال المستلمة عبر جميع الحسابات خلال هذه الفترة. اضغط لعرض معاملات الدخل.",
+        "spending": "الأموال المُنفقة عبر جميع الحسابات خلال هذه الفترة. اضغط لعرض معاملات الإنفاق.",
+        "savingsRate": "نسبة دخلك المتبقية بعد الإنفاق خلال هذه الفترة."
+      }
+    },
+    "goals": {
+      "goal": "الهدف",
+      "title": "تقدم الأهداف",
+      "titleShort": "هدفك",
+      "remaining": "متبقي {{amount}} {{currency}}",
+      "ofTarget": "من أصل {{target}} {{currency}}",
+      "remainingLabel": "المتبقي",
+      "remainingTooltip": "المبلغ المتبقي للوصول إلى هدفك، بحسب وتيرتك الحالية.",
+      "durationTooltip": "هدف مدته {{count}} أشهر",
+      "milestoneTooltip": "معلم {{pct}}٪ · {{amount}} {{currency}}",
+      "milestoneReachedTooltip": "تم بلوغ {{pct}}٪ · {{amount}} {{currency}}",
+      "empty": "لم يتم تحديد هدف بعد. أضف هدفك الآن لبدء التتبع.",
+      "emptyTitle": "لا يوجد هدف نشط",
+      "addYours": "أضف هدفك",
+      "editTitle": "تعديل الهدف",
+      "name": "الاسم",
+      "current": "المدخر",
+      "target": "الهدف",
+      "newNamePlaceholder": "مثال: تجديد المنزل",
+      "add": "إضافة هدف",
+      "save": "حفظ الهدف",
+      "duration": "مدة (أشهر)",
+      "monthsPlaceholder": "أشهر",
+      "onTrack": "على المسار الصحيح",
+      "behindSchedule": "متأخر عن الجدول",
+      "completed": "مكتمل",
+      "completedTooltip": "لقد وصلت إلى 100٪ من هدفك.",
+      "onTrackTooltip": "وتيرتك الحالية يجب أن تصل بك إلى هذا الهدف بحلول التاريخ المتوقع.",
+      "behindScheduleTooltip": "بوتيرتك الحالية، قد تفوت تاريخ الإنجاز المتوقع.",
+      "projectedCompletion": "من المتوقع الانتهاء في {{date}}",
+      "congratsMessage": "تهانينا، لقد حققت هدفك!",
+      "setNewGoal": "تحديد هدف ادخار جديد",
+      "errors": {
+        "nameRequired": "أدخل اسمًا لهذا الهدف.",
+        "nameTooLong": "يجب ألا يتجاوز الاسم 20 حرفًا.",
+        "targetInvalid": "أدخل مبلغًا مستهدفًا بين {{min}} و{{max}}.",
+        "durationInvalid": "أدخل مدة بين {{min}} و{{max}} شهرًا."
+      },
+      "status": {
+        "reached": "تم التحقيق",
+        "next": "القادم",
+        "locked": "مقفل",
+        "reachedTooltip": "لقد وصلت إلى هذه المرحلة.",
+        "nextTooltip": "هذه هي مرحلتك التالية.",
+        "lockedTooltip": "لم تصل إلى هذه المرحلة بعد."
+      }
+    },
+    "budget": {
+      "title": "توزيع خطة الميزانية",
+      "drillDown": "عرض معاملات {{category}}",
+      "over": "تجاوز الميزانية",
+      "allocated": "مخصص",
+      "empty": "لا تحتوي هذه الخطة على فئات بعد.",
+      "editAllocations": "تعديل التوزيعات",
+      "changeTemplate": "تغيير قالب الخطة",
+      "changeTemplateTitle": "اختر قالب خطة",
+      "changeTemplateWarning": "تطبيق قالب سيستبدل جميع الفئات والنسب في خطتك الحالية.",
+      "applyTemplate": "تطبيق القالب",
+      "allocationsNeedMore": "تحتاج إلى تخصيص {{amount}}٪ أخرى للمتابعة",
+      "allocationsOverAllocated": "تجاوز التخصيص بمقدار {{amount}}٪",
+      "allocationsFullyAllocated": "تم التخصيص بالكامل",
+      "allocatedOfTotal": "تم تخصيص {{total}}٪ من 100٪",
+      "errors": {
+        "percentageRange": "يجب أن يكون بين 0 و100 شاملاً.",
+        "fixInvalidPercentages": "أصلح النسب غير الصحيحة أدناه للحفظ."
+      },
+      "categoryNames": {
+        "needs": "الاحتياجات",
+        "wants": "الرغبات",
+        "savings": "المدخرات"
+      }
+    },
+    "noPlan": {
+      "title": "ليس لديك خطة بعد",
+      "description": "وزّع دخلك على الفئات.",
+      "benefitGoal": "تتبّع هدف الادخار",
+      "benefitBudget": "اعرف أين يذهب مالك",
+      "cta": "أنشئ خطة مع المستشار"
+    },
+    "stability": {
+      "label": "استقرار الدخل",
+      "tooltip": "مدى ثبات دخلك خلال آخر 6 أشهر.",
+      "stable": "مستقر",
+      "variable": "متغيّر",
+      "unstable": "غير مستقر"
+    },
+    "accountsSummary": {
+      "label": "الحسابات النشطة",
+      "tooltip": "عدد الحسابات البنكية المرتبطة والنشطة حاليًا."
+    },
+    "recurringTotal": {
+      "label": "تقدير المتكرر شهريًا",
+      "tooltip": "التقدير الإجمالي الذي تدفعه شهريًا عبر جميع الرسوم المتكررة المكتشفة."
+    },
+    "topCategory": {
+      "label": "الأعلى إنفاقًا",
+      "tooltip": "فئة الإنفاق ذات الإجمالي الأعلى خلال هذه الفترة."
+    },
+    "categoryBreakdown": {
+      "title": "أهم الفئات هذا الشهر",
+      "empty": "لا توجد معاملات هذا الشهر بعد."
+    },
+    "recentActivity": {
+      "transactionsTitle": "أحدث المعاملات",
+      "transactionsTooltip": "اذهب إلى المعاملات لعرض سجل معاملاتك الكامل.",
+      "statementsTitle": "أحدث الكشوف",
+      "statementsTooltip": "اذهب إلى كشوف الحساب لعرض جميع كشوفك المرفوعة."
+    },
+    "recurringCharges": {
+      "title": "الرسوم المتكررة",
+      "next": "التالي {{date}}"
+    }
+  }
+}
