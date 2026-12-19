@@ -1,6 +1,6 @@
 import { useEffect, useRef, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import type { Transaction } from "@/types/transaction";
@@ -125,8 +125,8 @@ export function useTransactionForm(
     }
   }, [editing, reset]);
 
-  const accountId = watch("accountId");
-  const category = watch("category");
+  const accountId = useWatch({ control, name: "accountId" });
+  const category = useWatch({ control, name: "category" });
 
   // Default a fresh form to the first expense category once the taxonomy
   // loads (it's fetched, not hardcoded — same pattern as accountId below).

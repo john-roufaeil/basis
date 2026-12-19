@@ -7,7 +7,7 @@ import path from "path";
 export default defineConfig({
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./app"),
+      "@": path.resolve(import.meta.dirname, "./app"),
     },
     tsconfigPaths: true,
   },
@@ -17,7 +17,10 @@ export default defineConfig({
     babel({
       include: [/\.[jt]sx?$/],
       babelConfig: {
-        presets: ["@babel/preset-typescript"],
+        presets: [
+          ["@babel/preset-typescript", { allExtensions: true, isTSX: true }],
+          ["@babel/preset-react", { runtime: "automatic" }],
+        ],
         plugins: [["babel-plugin-react-compiler", {}]],
       },
     }),
