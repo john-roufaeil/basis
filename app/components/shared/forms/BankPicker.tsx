@@ -76,9 +76,10 @@ export function BankPicker({
         <span className="flex min-w-0 flex-1 items-center gap-2">
           {value && (
             <img
+              draggable="false"
               src={getBankLogo(selectedCode)}
               alt=""
-              className="size-4.5 shrink-0 rounded-full object-cover"
+              className="size-4.5 shrink-0 rounded-full object-cover select-none"
             />
           )}
           <span className={`truncate ${selectedLabel ? "" : "text-base-content/40"}`}>
@@ -103,9 +104,10 @@ export function BankPicker({
       renderItem={(code) => (
         <>
           <img
+            draggable="false"
             src={getBankLogo(code)}
             alt=""
-            className="size-5 shrink-0 rounded-full object-cover"
+            className="size-5 shrink-0 rounded-full object-cover select-none"
           />
           <span className="flex-1 truncate">
             {t(`banks.${code}`, getBankName(code) ?? code)}

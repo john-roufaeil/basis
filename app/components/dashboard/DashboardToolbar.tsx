@@ -27,7 +27,12 @@ function AccountOption({ account }: { account?: BankAccount }) {
   }
   return (
     <span className="flex min-w-0 items-center gap-2">
-      <img src={logo} alt="" className="size-4.5 shrink-0 rounded-full object-cover" />
+      <img
+        draggable="false"
+        src={logo}
+        alt=""
+        className="size-4.5 shrink-0 rounded-full object-cover select-none"
+      />
       <span className="truncate">{label ?? account.bank_name}</span>
       {/* Truncates rather than shrink-0: account numbers are full-length now,
           and a 16-digit one pinned at its natural width would push the bank

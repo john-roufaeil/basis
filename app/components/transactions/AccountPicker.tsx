@@ -76,9 +76,10 @@ export function AccountPicker({
         <span className="flex min-w-0 flex-1 items-center gap-2">
           {selected && (
             <img
+              draggable="false"
               src={getBankLogo(selectedCode)}
               alt=""
-              className="size-4.5 shrink-0 rounded-full object-cover"
+              className="size-4.5 shrink-0 rounded-full object-cover select-none"
             />
           )}
           <span className={`truncate ${selected ? "" : "text-base-content/40"}`}>
@@ -94,6 +95,7 @@ export function AccountPicker({
         return (
           <>
             <img
+              draggable="false"
               src={getBankLogo(code)}
               alt=""
               className="size-5 shrink-0 rounded-full object-cover"
@@ -101,7 +103,9 @@ export function AccountPicker({
             <span className="flex-1 truncate">
               {label} {a.account_number}
             </span>
-            {value === a.id && <Check data-no-flip className="size-4 shrink-0" />}
+            {value === a.id && (
+              <Check data-no-flip className="size-4 shrink-0 select-none" />
+            )}
           </>
         );
       }}
@@ -116,9 +120,10 @@ export function AccountPicker({
           className="border-base-300 hover:bg-base-200 focus-visible:outline-primary/50 flex cursor-pointer items-center gap-2 rounded-md border border-dashed px-2 py-1.5 text-start text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <img
+            draggable="false"
             src={UNKNOWN_BANK_LOGO}
             alt=""
-            className="size-5 shrink-0 rounded-full object-cover"
+            className="size-5 shrink-0 rounded-full object-cover select-none"
           />
           <span className="truncate">{t("transactions.add.addNewAccount")}</span>
         </button>
