@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useNavigate, useParams, useLocation, Link } from "react-router";
 import { AuthLayout } from "@/components/shared/layout/AuthLayout";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { Button } from "@/components/shared/Button";
 import { PasswordInput } from "@/components/shared/forms/PasswordInput";
 import { ForgotPasswordModal } from "@/components/auth/ForgotPasswordModal";
@@ -99,11 +100,7 @@ export default function SignIn() {
   return (
     <AuthLayout>
       <div className="flex flex-col gap-4">
-        <img
-          src="/logo.webp"
-          alt={t("app.name")}
-          className="mx-auto h-auto w-1/2 max-w-50"
-        />
+        <BrandLogo alt={t("app.brand")} className="mx-auto h-auto w-1/2 max-w-50" />
         <Link
           to={localizedPath(lang!)}
           className="btn btn-ghost text-base-content/60 flex w-fit items-center gap-1.5 text-sm"

@@ -15,6 +15,7 @@ import { ConfirmDialog } from "@/components/shared/modals/ConfirmDialog";
 import { NotificationsModal } from "@/components/shared/modals/NotificationsModal";
 import { CompleteProfileModal } from "@/components/profile/CompleteProfileModal";
 import { Tooltip } from "@/components/shared/Tooltip";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { Z_DROPDOWN } from "@/lib/z-index";
 import { useLayoutTier } from "@/lib/use-layout-tier";
 import { SidebarHeader } from "@/components/shared/layout/SidebarHeader";
@@ -105,9 +106,9 @@ export default function AppLayout() {
                 <Menu className="size-5" />
               </button>
             </Tooltip>
-            <img
-              src="/logo-collapsed.webp"
-              alt={t("app.name")}
+            <BrandLogo
+              variant="collapsed"
+              alt={t("app.brand")}
               className="size-7 object-contain"
             />
             <span className="text-base-content truncate font-semibold">

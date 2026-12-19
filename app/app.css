@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @plugin "daisyui" {
-  themes: nbe-financial-advisor --default;
+  themes: basis --default;
 }
 
 @theme {
@@ -100,44 +100,52 @@
 }
 
 @plugin "daisyui/theme" {
-  name: "nbe-financial-advisor";
+  name: "basis";
   default: true;
   prefersdark: false;
   color-scheme: light;
 
-  --color-primary: oklch(40% 0.05 155);
-  --color-primary-content: oklch(98% 0.01 155);
+  /* Primary & Secondary */
+  --color-primary: oklch(25% 0.015 155);
+  --color-primary-content: oklch(96% 0.01 100);
 
-  --color-secondary: oklch(80% 0.15 65);
-  --color-secondary-content: oklch(20% 0.02 65);
+  --color-secondary: oklch(43% 0.025 155);
+  --color-secondary-content: oklch(97% 0.01 145);
 
-  --color-accent: oklch(40% 0.02 250);
-  --color-accent-content: oklch(98% 0.01 155);
+  --color-accent: oklch(82% 0.14 125);
+  --color-accent-content: oklch(22% 0.02 145);
 
-  --color-neutral: oklch(25% 0.03 155);
-  --color-neutral-content: oklch(95% 0.01 155);
+  /* Neutral */
+  --color-neutral: oklch(35% 0.015 155);
+  --color-neutral-content: oklch(95% 0.01 145);
 
-  --color-base-100: oklch(100% 0 0);
-  --color-base-200: oklch(97% 0 0);
-  --color-base-300: oklch(93% 0 0);
-  --color-base-content: oklch(20% 0.02 155);
+  /* Base */
+  --color-base-100: oklch(96% 0.008 100);
+  --color-base-200: oklch(93% 0.008 100);
+  --color-base-300: oklch(88% 0.01 100);
+  --color-base-content: oklch(25% 0.015 155);
 
-  --color-info: oklch(70% 0.12 220);
-  --color-info-content: oklch(20% 0.02 220);
-  --color-success: oklch(65% 0.15 145);
-  --color-success-content: oklch(95% 0.02 145);
-  --color-warning: oklch(80% 0.15 85);
-  --color-warning-content: oklch(20% 0.02 85);
-  --color-error: oklch(60% 0.18 25);
-  --color-error-content: oklch(97% 0.01 25);
+  /* Semantic Colors */
+  --color-info: oklch(65% 0.12 235);
+  --color-info-content: oklch(98% 0.01 235);
 
+  --color-success: oklch(55% 0.12 150);
+  --color-success-content: oklch(98% 0.01 150);
+
+  --color-warning: oklch(75% 0.14 85);
+  --color-warning-content: oklch(22% 0.03 85);
+
+  --color-error: oklch(58% 0.18 25);
+  --color-error-content: oklch(98% 0.01 25);
+
+  /* Shape & Depth */
   --radius-selector: 0.5rem;
   --radius-field: 0.5rem;
-  --radius-box: 1rem;
+  --radius-box: 0.75rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
-  --depth: 1;
+  --depth: 0;
   --noise: 0;
 }
 
@@ -290,60 +298,43 @@ html[data-a11y-font-scale] {
 
 html.dark {
   color-scheme: dark;
-  /* Primary: same brand hue as light mode, matched to the same lightness/chroma
-     intensity as --color-error above so every semantic accent reads with the
-     same weight instead of primary looking washed out next to a punchy red. */
-  /* Primary & Secondary (Identity kept consistent) */
-  --color-primary: oklch(65% 0.1 155);
-  --color-primary-content: oklch(15% 0.02 155);
-  --color-secondary: oklch(75% 0.15 65);
-  --color-secondary-content: oklch(20% 0.02 65);
-  --color-accent: oklch(70% 0.04 235);
-  --color-accent-content: oklch(15% 0.01 235);
 
-  /* Neutral: Softened for borders and subtle elements */
-  --color-neutral: oklch(35% 0.02 155);
-  --color-neutral-content: oklch(92% 0.01 155);
+  /* Primary & Secondary */
+  --color-primary: oklch(75% 0.12 125);
+  --color-primary-content: oklch(20% 0.02 145);
 
-  /* Base: Elevated from deep black to a soft, rich slate */
-  --color-base-100: oklch(24% 0.015 155);
-  --color-base-200: oklch(28% 0.015 155);
-  --color-base-300: oklch(32% 0.015 155);
-  --color-base-content: oklch(96% 0.01 155);
+  --color-secondary: oklch(55% 0.035 155);
+  --color-secondary-content: oklch(96% 0.01 145);
 
-  /* Semantic Colors: Adjusted for dark mode text readability */
-  --color-info: oklch(78% 0.1 220);
-  --color-info-content: oklch(20% 0.02 220);
+  --color-accent: oklch(72% 0.08 145);
+  --color-accent-content: oklch(18% 0.02 145);
+
+  /* Neutral */
+  --color-neutral: oklch(35% 0.015 155);
+  --color-neutral-content: oklch(92% 0.01 145);
+
+  /* Base */
+  --color-base-100: oklch(22% 0.012 155);
+  --color-base-200: oklch(25% 0.012 155);
+  --color-base-300: oklch(29% 0.012 155);
+  --color-base-content: oklch(95% 0.01 100);
+
+  /* Semantic Colors */
+  --color-info: oklch(75% 0.1 230);
+  --color-info-content: oklch(18% 0.02 230);
+
   --color-success: oklch(72% 0.12 145);
-  --color-success-content: oklch(15% 0.02 145);
-  --color-warning: oklch(82% 0.12 85);
-  --color-warning-content: oklch(20% 0.02 85);
+  --color-success-content: oklch(18% 0.02 145);
 
-  /* Error: Lighter and less saturated to read clearly as text on dark backgrounds */
-  --color-error: oklch(78% 0.12 25);
+  --color-warning: oklch(82% 0.13 85);
+  --color-warning-content: oklch(22% 0.03 85);
+
+  --color-error: oklch(72% 0.16 25);
   --color-error-content: oklch(20% 0.02 25);
 }
 
 html.dark .btn:hover:not(:disabled) {
   box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.6);
-}
-
-/* The bank logo is a transparent PNG designed for a light background — on
-   dark slate surfaces it loses its edges, so in dark mode it sits on an
-   off-white rounded card; in light mode the background stays transparent
-   since the page behind it is already light. The padding/radius stay
-   identical across both themes (only the color changes) so toggling dark
-   mode never resizes the logo — box-sizing: border-box means padding eats
-   into the image's own width/height, so it has to be constant across themes
-   to avoid the logo visibly shrinking/growing when the theme switches. */
-img[src="/logo.webp"] {
-  background-color: transparent;
-  border-radius: 0.75rem;
-  padding: 0.5rem;
-}
-
-html.dark img[src="/logo.webp"] {
-  background-color: oklch(88.338% 0.00711 248.231);
 }
 
 /* Muted text (text-base-content/NN, used everywhere for labels/hints/timestamps)

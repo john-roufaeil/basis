@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Wallet, Target, Bot } from "lucide-react";
 import { AuthLayout } from "@/components/shared/layout/AuthLayout";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { useAuthStore } from "@/store/use-auth-store";
 import { useOnboardingStore } from "@/store/use-onboarding-store";
 import { usePageTitle } from "@/lib/use-page-title";
@@ -26,7 +27,7 @@ export default function Splash() {
   return (
     <AuthLayout>
       <div className="mx-auto flex w-full flex-col gap-10">
-        <img src="/logo.webp" alt={t("app.name")} className="mx-auto w-1/2 max-w-50" />
+        <BrandLogo alt={t("app.brand")} className="mx-auto w-1/2 max-w-50" />
 
         <div className="flex flex-col gap-1.5 text-center">
           <h1 className="text-2xl font-semibold text-balance">{t("splash.welcome")}</h1>

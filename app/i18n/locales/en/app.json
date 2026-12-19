@@ -1,7 +1,8 @@
 {
   "app": {
     "name": "Financial Advisor",
-    "bank": "| National Bank of Egypt",
+    "brand": "basis",
+    "bank": "| basis",
     "am": "am",
     "pm": "pm"
   }

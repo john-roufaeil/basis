@@ -42,32 +42,35 @@ export function AuthLayout({
           title/subtitle text) inherit the light values instead of html.dark's,
           keeping the branded panel identical in both themes. */}
       <div
-        data-theme="nbe-financial-advisor"
+        data-theme="basis"
         className={`from-primary to-primary/70 relative h-36 shrink-0 overflow-hidden bg-linear-to-br sm:h-48 ${lg("lg:h-auto lg:w-1/2")}`}
       >
         <img
+          draggable="false"
           src="/mobile-auth-hero.png"
           alt=""
           aria-hidden="true"
-          className={`absolute inset-0 size-full object-cover ${lg("lg:hidden")}`}
+          className={`absolute inset-0 size-full object-cover select-none ${lg("lg:hidden")}`}
           onError={(e) => {
             e.currentTarget.style.display = "none";
           }}
         />
         <img
+          draggable="false"
           src="/auth-hero.png"
           alt=""
           aria-hidden="true"
-          className={`absolute inset-0 size-full object-cover ${isForcedMobile ? "hidden" : "hidden lg:block"}`}
+          className={`absolute inset-0 size-full object-cover select-none ${isForcedMobile ? "hidden" : "hidden lg:block"}`}
           onError={(e) => {
             e.currentTarget.style.display = "none";
           }}
         />
         <img
+          draggable="false"
           src="/auth-hero-dark.png"
           alt=""
           aria-hidden="true"
-          className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${
+          className={`absolute inset-0 size-full object-cover transition-opacity duration-500 select-none ${
             isForcedMobile ? "hidden" : "hidden lg:block"
           } ${isDark ? "opacity-100" : "opacity-0"}`}
           onError={(e) => {
@@ -79,7 +82,7 @@ export function AuthLayout({
         <div className="from-base-content/80 absolute inset-0 bg-linear-to-t via-transparent to-transparent" />
 
         <div
-          className={`absolute inset-s-0 bottom-0 p-4 text-start sm:p-6 ${lg("lg:p-10")}`}
+          className={`absolute inset-s-0 bottom-0 p-4 text-start select-none sm:p-6 ${lg("lg:p-10")}`}
         >
           <h1
             className={`text-base-100 text-lg font-semibold tracking-tight sm:text-2xl ${lg("lg:text-3xl")}`}
@@ -106,9 +109,7 @@ export function AuthLayout({
         <div
           id="main-content"
           tabIndex={-1}
-          className={`flex flex-1 justify-center p-4 focus:outline-none ${lg("lg:p-10")} ${
-            align === "start" ? "items-start" : "items-center"
-          }`}
+          className={`flex flex-1 justify-center p-4 focus:outline-none ${lg("lg:p-10")} ${align === "start" ? "items-start" : "items-center"}`}
         >
           <div className="w-full max-w-md">{children}</div>
         </div>

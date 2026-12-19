@@ -1,241 +1,279 @@
-# NBE Financial Advisor — Frontend
+# Basis
 
-![hero](public/auth-hero.png)
+### Personal finance, made clearer.
 
-An AI-powered personal finance app: connect bank accounts, upload and
-reconcile bank statements, track spending and budgets, and get financial
-guidance through a conversational assistant with interactive widgets
-(spending breakdowns, savings projections, budget allocation sliders,
-product recommendations). Fully bilingual — English and Arabic — with
-complete RTL support.
+Basis is a personal finance platform frontend designed to bring everyday financial management into one clear, cohesive experience.
 
-This is the frontend of a three-service system built as a graduation
-capstone project in partnership with the **National Bank of Egypt (NBE)**
-innovation program: a React Router SPA (this repo), a Django backend, and a
-LangGraph-based AI service.
+It brings together financial dashboards, account management, transaction tracking, budgeting, bank statement interfaces, and an AI assistant experience.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/john-roufaeil/nbe-financial-advisor-frontend/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/john-roufaeil/nbe-financial-advisor-frontend/actions/workflows/ci.yml)
-![React Router](https://img.shields.io/badge/React_Router-v8-CA4245?style=flat-square)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square)
-![DaisyUI](https://img.shields.io/badge/DaisyUI-v5-1AD1A5?style=flat-square)
-![TanStack Query](https://img.shields.io/badge/TanStack_Query-v5-FF4154?style=flat-square)
-![Zustand](https://img.shields.io/badge/Zustand-v5-443E38?style=flat-square)
-![Node](https://img.shields.io/badge/Node-22-339933?style=flat-square)
-![License](https://img.shields.io/badge/license-all_rights_reserved-lightgrey?style=flat-square)
+**Basis is a rebranded frontend showcase derived from the ITI graduation project, NBE Financial Advisor.** This repository and its deployed website are intended exclusively to showcase my frontend engineering work and the application experience.
+
+> **Important:** Basis is a frontend-only demonstration. All backend functionality is mocked, including authentication, financial data, and API interactions. There are no real banking integrations, backend services, or production financial operations.
+
+---
+
+## Project Background
+
+Basis originated from **NBE Financial Advisor**, developed as part of an ITI graduation project.
+
+The original project explored a personal financial advisor experience. Basis builds on its frontend by giving it an independent product identity, updated visual direction, and a standalone demonstration environment.
+
+The relationship between the projects is:
+
+- **Original project:** NBE Financial Advisor — the ITI graduation project.
+- **This project:** Basis — a rebranded and independently presented version of the original frontend.
+- **Purpose:** Showcase frontend development, UI implementation, application architecture, and the overall user experience.
+
+The original project and this repository serve different purposes. The original project provides the graduation-project context, while this repository focuses on presenting the frontend independently.
+
+**Original NBE project codebase:** https://github.com/john-roufaeil/nbe-financial-advisor-frontend
+
+**Basis repository:** This repository.
+
+**Basis website:** https://basis-advisor.vercel.app
+
+---
+
+## What Is This Repository For?
+
+This repository and the deployed Basis website are portfolio demonstrations, not a production financial product.
+
+They are intended to showcase:
+
+- Building a multi-page React application.
+- Implementing complex, interactive user interfaces.
+- Organizing a frontend application into maintainable features.
+- Managing client-side and server-like state.
+- Integrating frontend screens with API contracts.
+- Simulating backend functionality through mocked HTTP requests.
+- Supporting English and Arabic, including RTL layouts.
+- Building a consistent responsive design system.
+- Implementing realistic application workflows without a live backend.
+
+### What is mocked?
+
+All backend-dependent functionality is simulated within the frontend demonstration.
+
+| Functionality      | Implementation                               |
+| ------------------ | -------------------------------------------- |
+| Authentication     | Mock authentication flows and demo user      |
+| User sessions      | Simulated session behavior                   |
+| Financial accounts | Mock account data                            |
+| Transactions       | Simulated transaction records and operations |
+| Budgets            | Mock data and frontend workflows             |
+| Bank statements    | Demonstration data and interfaces            |
+| AI assistant       | Simulated behavior where applicable          |
+| API communication  | Mock Service Worker (MSW)                    |
+| Data persistence   | Demo persistence only, where implemented     |
+
+The application does not connect to real banks, process actual transactions, or provide verified financial recommendations.
+
+---
+
+## The Experience
+
+Basis brings several aspects of personal finance together instead of making users navigate between disconnected tools.
 
 ```mermaid
-flowchart LR
-    Browser --> RR["React Router SPA<br/>(this repo)"]
-    RR -->|axios| BE[["Django backend"]]
-    RR -->|SSE| BE
-    BE <--> AI[["AI service"]]
+flowchart TD
+    A["Get Started"] --> B["Financial Dashboard"]
+
+    B --> C["Accounts"]
+    B --> D["Transactions"]
+    B --> E["Budgets"]
+    B --> F["Financial Assistant"]
+    B --> G["Bank Statements"]
+
+    C --> H["Understand Financial Position"]
+    D --> H
+    E --> H
+    F --> H
+    G --> H
 ```
+
+## Demo Access
+
+You can explore the application using the following public demo accounts.
+
+| Account       | Email                |
+| ------------- | -------------------- |
+| Demo User     | `sara@basis.com`     |
+| Demo User     | `omar@basis.com`     |
+| Demo User     | `nour@basis.com`     |
+| Administrator | `admin@basis.com`    |
+| Reviewer      | `reviewer@basis.com` |
+
+**Password for all accounts:** `Demo1234!`
+
+### Admin Panel
+
+The administrative interface is available at:
+
+`<base-url>/en/admin`
+
+Sign in using `admin@basis.com` and the shared demo password.
+
+> **Note:** These are public mock credentials for demonstration purposes only. All accounts, authentication, and data are simulated. Do not use these credentials on any other service.
+
+## The Experience
+
+### Financial Dashboard
+
+| Preview                                           | Description                                                                                                                          |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| ![Financial Dashboard](docs/assets/dashboard.png) | **Your financial overview.** A consolidated view of financial activity that helps users understand their overall financial position. |
+
+### Account Management
+
+| Preview                                        | Description                                                                                    |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| ![Account Management](docs/assets/profile.png) | **Your accounts, organized.** A dedicated space for viewing and organizing financial accounts. |
+
+### Transaction Management
+
+| Preview                                                 | Description                                                                                              |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| ![Transaction Management](docs/assets/transactions.png) | **Understand where your money goes.** Explore income and expenses through a structured transaction view. |
+
+### Budgeting
+
+| Preview                                 | Description                                                                              |
+| --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| ![Budgeting](docs/assets/budgeting.png) | **Stay on top of your spending.** Organize spending around budgets and monitor progress. |
+
+### Bank Statements
+
+| Preview                                             | Description                                                                                                  |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| ![Bank Statements](docs/assets/bank-statements.png) | **Your financial records in one place.** Review statement-related information through a dedicated interface. |
+
+### AI Financial Assistant
+
+A conversational interface that lets users explore their finances and interact with different financial scenarios.
+
+| Preview                                                     | Assistant Capability                                                                                    |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| ![Spending Breakdown](docs/assets/spending-breakdown.png)   | **Spending Breakdown** — Explore spending patterns and understand how expenses are distributed.         |
+| ![Recent Transactions](docs/assets/recent-transactions.png) | **Recent Transactions** — Ask about recent financial activity and review transactions conversationally. |
+| ![Investment Planning](docs/assets/plan-investments.png)    | **Investment Planning** — Explore investment-planning scenarios through a conversational experience.    |
+| ![Savings Planning](docs/assets/plan-savings.png)           | **Savings Planning** — Explore savings goals and possible ways to plan towards them.                    |
 
 ---
 
-## Table of contents
+## What Makes Basis Stand Out?
 
-1. [Features](#features)
-2. [Quick start](#quick-start)
-3. [Environment variables](#environment-variables)
-4. [Scripts](#scripts)
-5. [Project layout](#project-layout)
-6. [Architecture at a glance](#architecture-at-a-glance)
-7. [Authentication](#authentication)
-8. [Internationalization](#internationalization)
-9. [Styling rules](#styling-rules)
-10. [Contributing](#contributing)
-11. [Known limitations](#known-limitations)
-12. [License](#license)
+**One connected experience**
+
+Accounts, transactions, budgets, and financial summaries are presented as parts of the same financial picture rather than isolated features.
+
+**Designed for clarity**
+
+The interface uses a consistent visual language, structured information, and reusable design patterns to make financial information easier to navigate.
+
+**Interactive workflows**
+
+The application demonstrates more than static screens. It includes interactive flows for exploring and managing financial information.
+
+**Conversational interaction**
+
+The AI assistant interface introduces another way to explore financial information through natural-language interaction.
+
+**Designed for different users and preferences**
+
+English and Arabic support, RTL layouts, and light and dark themes make the experience more adaptable.
+
+**Independent frontend demonstration**
+
+The application runs without the original backend. Its mock API layer allows frontend workflows to be demonstrated independently.
 
 ---
 
-## Features
+## Built With
 
-- **AI financial assistant** — a streaming chat interface (built on
-  [assistant-ui](https://github.com/assistant-ui/assistant-ui)) that answers
-  natural-language questions about the user's finances and renders its
-  answers as interactive widgets: spending breakdowns, transaction lists,
-  savings sliders, budget allocation sliders, and product recommendations.
-- **Bank connections** — link real bank accounts, or upload bank statements
-  (PDF/image, Arabic or English) for the AI service to extract, categorize,
-  and reconcile against existing transactions.
-- **Unified transactions ledger** — every account, manual or synced, in one
-  place, with automatic categorization, recurring-charge detection, and
-  anomaly flags for unusual spending.
-- **Budgeting** — template-based budgets the user can customize, with KPIs,
-  history, and spending-vs-budget insights.
-- **Dashboard** — an at-a-glance view of balances, spending trends, and
-  recent activity.
-- **Admin panel** — a separate authenticated area for managing products,
-  categories, user feedback, and reported issues (`super_admin`/`reviewer`
-  roles only).
-- **Full i18n + RTL** — every screen ships in English and Arabic from a
-  shared key set, mirrored via `pnpm check:i18n` in CI.
-- **Accessibility & display preferences** — font scale, high contrast,
-  reduced motion, light/dark/system theme, and per-user number/date/time
-  formatting.
+| Area                   | Technologies                |
+| ---------------------- | --------------------------- |
+| Frontend               | React, TypeScript           |
+| Application Navigation | React Router v8             |
+| Styling                | Tailwind CSS v4, DaisyUI v5 |
+| Server State           | TanStack Query v5           |
+| Client State           | Zustand v5                  |
+| Forms and Validation   | React Hook Form, Zod        |
+| API Communication      | Axios                       |
+| Backend Simulation     | Mock Service Worker (MSW)   |
+| AI Interface           | assistant-ui                |
+| Localization           | i18next, react-i18next      |
+| Build and Tooling      | Vite, React Compiler        |
+| Icons                  | lucide-react                |
 
-## Quick start
+The frontend uses a dedicated API layer and a simulated backend, allowing it to demonstrate realistic application interactions without requiring the original backend infrastructure.
 
-The fastest way to run this app is the full stack via Docker — one command
-brings up the frontend, the Django backend, the AI service, and every
-supporting service (Postgres, Redis, object storage, mock bank) together.
-Running the frontend alone against Node is the alternative for frontend-only
-work with a backend already running elsewhere.
+---
 
-### Option A — Docker (recommended, full stack)
+## Running Locally
 
-The compose files live in `nbe-financial-advisor-backend/deploy/`, not this
-repo. Requires this repo and `nbe-financial-advisor-ai-service` checked out
-as sibling directories next to `nbe-financial-advisor-backend`:
+The repository can be run locally as a frontend demonstration.
+
+### Requirements
+
+- Node.js 22+
+- pnpm 11.10.0+
+
+### Installation
 
 ```bash
-# 1. Copy .env.example → .env in this repo, ../nbe-financial-advisor-backend,
-#    and ../nbe-financial-advisor-ai-service (all three are required)
-cp .env.example .env
-
-# 2. Bring up the whole stack (hot reload on backend/frontend/ai-service)
-cd ../nbe-financial-advisor-backend/deploy
-docker compose -f docker-compose.dev.yml up -d --build
-
-# 3. Open http://localhost:5173
-```
-
-Full details — service list, `.env` files explained, prod compose, data
-persistence — live in
-[nbe-financial-advisor-backend/deploy/DOCKER.md](../nbe-financial-advisor-backend/deploy/DOCKER.md).
-
-### Option B — Node only (frontend against an already-running backend)
-
-```bash
-# 1. Node 22 is required (pinned in Dockerfile.dev/.prod and CI)
-nvm install 22 && nvm use 22
-
-# 2. Enable the pinned package manager
-corepack enable && corepack prepare pnpm@11.10.0 --activate
-
-# 3. Install dependencies
+git clone <basis-repository-url>
+cd basis
 pnpm install
-
-# 4. Set the API base URL
-cp .env.example .env.local
-# Edit .env.local — set VITE_API_BASE_URL to your backend address
-
-# 5. Start the dev server (http://localhost:5173)
 pnpm dev
 ```
 
-## Environment variables
+Open the local URL printed by the development server.
 
-| Variable            | Required | Description                                                  |
-| ------------------- | :------: | ------------------------------------------------------------ |
-| `VITE_API_BASE_URL` |    ✅    | Base URL of the Django backend, e.g. `http://localhost:8000` |
+### Available Scripts
 
-All data calls hit the real Django API — there is no mock/offline mode.
+| Command             | Description                             |
+| ------------------- | --------------------------------------- |
+| `pnpm dev`          | Start the development server            |
+| `pnpm build`        | Build the application                   |
+| `pnpm lint`         | Run lint checks                         |
+| `pnpm typecheck`    | Run TypeScript checks                   |
+| `pnpm format:check` | Check code formatting                   |
+| `pnpm check:i18n`   | Check translation consistency and usage |
 
-## Scripts
+---
 
-| Script              | What it does                                       |
-| ------------------- | -------------------------------------------------- |
-| `pnpm dev`          | Vite dev server with HMR                           |
-| `pnpm build`        | Production bundle via React Router                 |
-| `pnpm typecheck`    | Regenerates RR type stubs + runs `tsc`             |
-| `pnpm lint`         | ESLint (zero warnings allowed)                     |
-| `pnpm lint:fix`     | ESLint with auto-fix                               |
-| `pnpm format`       | Prettier write                                     |
-| `pnpm format:check` | Prettier check (CI)                                |
-| `pnpm check:i18n`   | Verify locale key parity + all `t()` calls resolve |
+## Engineering Documentation
 
-**Pre-commit (Husky + lint-staged)** auto-runs lint + format on staged
-`*.ts`/`*.tsx` files.
+For developers interested in how the frontend works internally, see:
 
-**Before opening a PR**, make sure these all pass locally — this mirrors what
-CI runs:
+**[Frontend Architecture and Engineering Documentation](./documentation.md)**
 
-```bash
-pnpm lint && pnpm format:check && pnpm typecheck && pnpm build
-pnpm check:i18n
-bash scripts/check-no-hardcoded-hex.sh
-```
+The documentation covers:
 
-## Project layout
+- Application architecture and routing.
+- Component organization.
+- State management with TanStack Query and Zustand.
+- API modules and Axios configuration.
+- MSW mock backend and request interception.
+- Authentication and session simulation.
+- Data fetching, caching, and synchronization.
+- Forms and validation.
+- Internationalization and RTL.
+- Design system and theming.
+- Feature architecture.
+- AI assistant interface.
+- Performance and development tooling.
 
-```
-app/
-├── routes.ts        # Route registry — every page is registered here
-├── routes/          # One file per page/layout guard
-├── components/      # UI, grouped by domain + components/shared/
-├── api/             # axios calls to the Django backend, one file per domain
-├── queries/         # TanStack Query hooks — the ONLY import point for data
-├── types/           # TypeScript interfaces + domain constants
-├── store/           # Zustand stores — client-only UI/session state
-├── lib/             # Utilities, custom hooks, lib/constants/
-└── i18n/locales/    # en/ (source of truth) + ar/ (mirrors en/ key-for-key)
-```
+---
 
-Two rules that hold everywhere in this codebase:
+## Disclaimer
 
-- **Never import `api/` directly in a component** — always go through
-  `queries/`.
-- **Never hardcode a magic value** (API path, route segment, `localStorage`
-  key, duration, hex color) — it belongs in `lib/constants/`.
+Basis is a portfolio demonstration derived from an ITI graduation project. It is not a production financial application.
 
-A deeper architecture reference — data flow, routing tree, auth/session
-sequence diagrams, Zustand store inventory, the AI chat tool-call pipeline,
-and a "where do I edit…?" table — lives in
-[DOCUMENTATION.md](./DOCUMENTATION.md).
+All backend-dependent functionality is mocked. Financial information is demonstration data, authentication is simulated, and no real banking or financial services are connected.
 
-## Architecture at a glance
+Do not enter real banking credentials or sensitive financial information into the application. It should not be used to manage actual finances or make financial decisions.
 
-The frontend never talks to the AI service directly — every request,
-including chat, goes through the Django backend at `VITE_API_BASE_URL`.
-Real-time features (chat streaming, notifications) use Server-Sent Events,
-not polling.
+---
 
-| Concern      | Library                            |
-| ------------ | ---------------------------------- |
-| Routing      | React Router v8 (SPA mode, no SSR) |
-| UI           | DaisyUI v5 on Tailwind v4          |
-| Server state | TanStack Query v5                  |
-| Client state | Zustand v5                         |
-| Forms        | React Hook Form + Zod              |
-| i18n         | i18next + react-i18next            |
-| HTTP         | axios                              |
-| AI chat      | assistant-ui                       |
-| Icons        | lucide-react                       |
-
-See [DOCUMENTATION.md § 1–5](./DOCUMENTATION.md#1-tech-stack) for the full
-breakdown and diagrams.
-
-## Authentication
-
-Access tokens are held **in memory only** — never written to `localStorage`.
-On a page reload, the app silently calls `POST /auth/refresh` using the
-httpOnly refresh cookie. If the cookie is missing or expired, the user sees a
-"session expired" modal. Full sequence diagram in
-[DOCUMENTATION.md § 6](./DOCUMENTATION.md#6-authentication--session-restore).
-
-## Internationalization
-
-Every screen ships in English and Arabic from 19 shared namespace files per
-locale (`app/i18n/locales/{en,ar}/`), with full RTL mirroring via logical CSS
-properties. `pnpm check:i18n` fails CI on any key drift between locales or
-any `t()` call that doesn't resolve.
-
-## Styling rules
-
-- **DaisyUI semantic classes only** — never hardcoded hex colors (`#...`).
-  CI enforces this via `scripts/check-no-hardcoded-hex.sh`.
-- **Logical CSS properties** for RTL support: use `ms-`/`me-`/`ps-`/`pe-`
-  instead of `ml-`/`mr-`/`pl-`/`pr-`.
-- **One `btn-primary` per screen**. Use `badge-success`/`badge-error`/
-  `badge-warning` for status.
-- **Icons:** `lucide-react` with `size-*` + `text-*` classes.
-
-## License
-
-All rights reserved. This repository is shared publicly for
-portfolio and demonstration purposes; no license is granted to use,
-copy, modify, or distribute this code without explicit permission.
+_Basis — Personal finance, made clearer._

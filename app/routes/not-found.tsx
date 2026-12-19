@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Compass, ArrowLeft } from "lucide-react";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { useAuthStore } from "@/store/use-auth-store";
 import { usePageTitle } from "@/lib/use-page-title";
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, type SupportedLanguage } from "@/i18n";
@@ -27,11 +28,7 @@ export default function NotFound() {
 
   return (
     <div className="bg-base-200 flex min-h-screen flex-col items-center justify-center gap-6 p-6">
-      <img
-        src="/logo.webp"
-        alt={t("app.name")}
-        className="animate-entry h-auto w-full max-w-40"
-      />
+      <BrandLogo alt={t("app.brand")} className="animate-entry h-auto w-full max-w-40" />
 
       <div className="card border-base-300 bg-base-100 animate-entry w-full max-w-md border shadow-sm">
         <div className="card-body items-center gap-3 p-8 text-center">

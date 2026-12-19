@@ -8,6 +8,7 @@ import {
   type OnboardingData,
 } from "@/store/use-onboarding-store";
 import { AuthLayout } from "@/components/shared/layout/AuthLayout";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { Button } from "@/components/shared/Button";
 import { Tooltip } from "@/components/shared/Tooltip";
 import { AccountStep } from "@/components/onboarding/AccountStep";
@@ -331,11 +332,7 @@ export default function Onboarding() {
   return (
     <AuthLayout align="start">
       <div className="flex flex-col gap-5">
-        <img
-          src="/logo.webp"
-          alt={t("app.name")}
-          className="mx-auto h-auto w-1/2 max-w-50"
-        />
+        <BrandLogo alt={t("app.brand")} className="mx-auto h-auto w-1/2 max-w-50" />
 
         <div className="card border-base-300 bg-base-100 border shadow-sm">
           <div className="card-body gap-5 p-5 sm:p-6">

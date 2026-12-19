@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { X, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "@/components/shared/Tooltip";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { Z_DROPDOWN } from "@/lib/z-index";
 
 export function SidebarHeader({
@@ -58,15 +59,15 @@ export function SidebarHeader({
           aria-label={t("nav.dashboard")}
         >
           {/* Condensed View Logo (Desktop Only) */}
-          <img
-            src="/logo-collapsed.webp"
-            alt={t("app.name")}
+          <BrandLogo
+            variant="collapsed"
+            alt={t("app.brand")}
             className={`hidden size-8 object-contain ${effectiveCollapsed ? "lg:block" : ""}`}
           />
           {/* Standard View Logo (Mobile & Desktop Expanded) — fixed size, doesn't scale with sidebar width */}
-          <img
-            src="/logo.webp"
-            alt={t("app.name")}
+          <BrandLogo
+            variant="full"
+            alt={t("app.brand")}
             className={`h-auto w-36 ${effectiveCollapsed ? "lg:hidden" : ""}`}
           />
         </Link>
