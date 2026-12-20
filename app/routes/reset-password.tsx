@@ -34,10 +34,26 @@ export default function ResetPassword() {
   const canGoBack = useCanGoBack();
   const [searchParams] = useSearchParams();
   const confirmMutation = useConfirmPasswordReset();
+
   const [status, setStatus] = useState<"form" | "success" | "invalid" | "rateLimited">(
     "form",
   );
-  const [secondsLeft, setSecondsLeft] = useState(REDIRECT_SECONDS);
+
+  const countdownKey = `${status}:${i18n.language}`;
+  const [countdown, setCountdown] = useState({
+    key: countdownKey,
+    secondsLeft: REDIRECT_SECONDS,
+  });
+
+  if (countdown.key !== countdownKey) {
+    setCountdown({
+      key: countdownKey,
+      secondsLeft: REDIRECT_SECONDS,
+    });
+  }
+
+  const secondsLeft =
+    countdown.key === countdownKey ? countdown.secondsLeft : REDIRECT_SECONDS;
 
   const ticket = searchParams.get("t");
 
@@ -48,21 +64,28 @@ export default function ResetPassword() {
   // link's home-if-already-signed-in branch.
   useEffect(() => {
     if (status !== "success") return;
-    setSecondsLeft(REDIRECT_SECONDS);
+
     const lang = SUPPORTED_LANGUAGES.includes(i18n.language as SupportedLanguage)
       ? (i18n.language as SupportedLanguage)
       : DEFAULT_LANGUAGE;
+
     const interval = setInterval(() => {
-      setSecondsLeft((seconds) => seconds - 1);
+      setCountdown((current) =>
+        current.key === countdownKey
+          ? { ...current, secondsLeft: current.secondsLeft - 1 }
+          : current,
+      );
     }, 1000);
+
     const timeout = setTimeout(() => {
       navigate(localizedPath(lang, ROUTE_SEGMENTS.signIn), { replace: true });
     }, REDIRECT_SECONDS * 1000);
+
     return () => {
       clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, [status, i18n.language, navigate]);
+  }, [status, i18n.language, navigate, countdownKey]);
 
   const schema = z
     .object({
@@ -86,6 +109,7 @@ export default function ResetPassword() {
       setStatus("invalid");
       return;
     }
+
     try {
       await confirmMutation.mutateAsync({
         t: ticket,
@@ -126,6 +150,7 @@ export default function ResetPassword() {
           <GoHomeOrSignInLink className="btn btn-primary" />
         </div>
       )}
+
       {status === "invalid" && (
         <InvalidState
           icon={<XCircle className="text-error size-12" />}
@@ -135,6 +160,7 @@ export default function ResetPassword() {
           canGoBack={canGoBack}
         />
       )}
+
       {status === "rateLimited" && (
         <InvalidState
           icon={<Clock className="text-warning size-12" />}
@@ -144,6 +170,7 @@ export default function ResetPassword() {
           canGoBack={canGoBack}
         />
       )}
+
       {status === "form" && (
         <div className="flex flex-col gap-4">
           <h1 className="text-2xl font-semibold">{t("resetPassword.title")}</h1>
@@ -159,11 +186,13 @@ export default function ResetPassword() {
                 {...register("password")}
               />
             </label>
+
             {errors.password && (
               <span id="reset-password-error" role="alert" className="text-error text-sm">
                 {errors.password.message}
               </span>
             )}
+
             <label className="flex flex-col gap-1">
               <span className="label-text">{t("resetPassword.confirmPassword")}</span>
               <PasswordInput
@@ -177,6 +206,7 @@ export default function ResetPassword() {
                 {...register("confirmPassword")}
               />
             </label>
+
             {errors.confirmPassword && (
               <span
                 id="reset-password-confirm-error"
@@ -186,6 +216,7 @@ export default function ResetPassword() {
                 {errors.confirmPassword.message}
               </span>
             )}
+
             <Button
               type="submit"
               className="btn btn-primary mt-2"
@@ -214,6 +245,7 @@ function InvalidState({
   canGoBack: boolean;
 }) {
   const { t } = useTranslation();
+
   return (
     <div className="flex flex-col items-center gap-4 text-center">
       {icon}

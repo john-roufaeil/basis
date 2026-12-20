@@ -1034,3 +1034,9 @@ html[dir="rtl"] .animate-a11y-panel-in {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes processed-badge-fade {
+  to {
+    opacity: 0;
+  }
+}

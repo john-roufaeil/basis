@@ -1,6 +1,5 @@
 import {
   forwardRef,
-  useEffect,
   useState,
   type InputHTMLAttributes,
   type KeyboardEvent,
@@ -70,6 +69,20 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(
   ) {
     const { t } = useTranslation();
     const [text, setText] = useState(value === "" ? "" : formatMoney(value));
+    const [prevValue, setPrevValue] = useState(value);
+
+    // Re-sync the display buffer when the value changes from outside this
+    // field (e.g. parent resets the form) rather than from our own typing,
+    // which already keeps `text` and `value` in step on its own. Adjusting
+    // during render avoids an extra effect-driven render pass.
+    if (value !== prevValue) {
+      setPrevValue(value);
+      const bufferedValue =
+        text === "" || text === "." ? "" : Number(parseMoneyInput(text));
+      if (bufferedValue !== value) {
+        setText(value === "" ? "" : formatMoney(value));
+      }
+    }
 
     function step(direction: 1 | -1) {
       const current = value === "" ? 0 : value;
@@ -87,17 +100,6 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(
       e.preventDefault();
       step(e.key === "ArrowUp" ? 1 : -1);
     }
-
-    // Re-sync the display buffer when the value changes from outside this
-    // field (e.g. parent resets the form) rather than from our own typing,
-    // which already keeps `text` and `value` in step on its own.
-    useEffect(() => {
-      const bufferedValue =
-        text === "" || text === "." ? "" : Number(parseMoneyInput(text));
-      if (bufferedValue !== value) {
-        setText(value === "" ? "" : formatMoney(value));
-      }
-    }, [value]);
 
     const numericValue = value === "" ? 0 : value;
     const decrementHold = useHoldRepeat(() => step(-1));

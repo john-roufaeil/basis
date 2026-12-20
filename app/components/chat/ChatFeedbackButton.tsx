@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useMessage } from "@assistant-ui/react";
 import { Star, MessageSquareText } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -39,12 +39,6 @@ function StarPicker({
   );
 }
 
-/**
- * Trigger + modal for leaving feedback on an assistant message: a 1-5 star
- * rating and/or a comment (at least one required, per POST /feedback/).
- * Once submitted, feedback is add-only — the modal switches to a read-only
- * view of what was sent, with no edit or delete.
- */
 export function ChatFeedbackButton() {
   const { t } = useTranslation();
   const messageId = useMessage((m) => m.id);
@@ -52,23 +46,41 @@ export function ChatFeedbackButton() {
   const setFeedback = useMessageFeedbackStore((s) => s.setFeedback);
   const submitFeedback = useSubmitFeedback();
   const modalRef = useRef<HTMLDialogElement>(null);
-  const [rating, setRating] = useState(0);
-  const [comment, setComment] = useState("");
 
-  useEffect(() => {
-    setRating(existing?.rating ?? 0);
-    setComment(existing?.comment ?? "");
-  }, [existing]);
+  const [draft, setDraft] = useState<{
+    messageId: string;
+    rating: number;
+    comment: string;
+  }>({
+    messageId,
+    rating: existing?.rating ?? 0,
+    comment: existing?.comment ?? "",
+  });
+
+  const rating = existing?.rating ?? (draft.messageId === messageId ? draft.rating : 0);
+
+  const comment =
+    existing?.comment ?? (draft.messageId === messageId ? draft.comment : "");
 
   const hasFeedback = !!existing;
   const canSubmit = rating > 0 || comment.trim().length > 0;
   const label = hasFeedback ? t("chat.feedback.view") : t("chat.feedback.give");
+
+  function updateDraft(updates: Partial<Pick<typeof draft, "rating" | "comment">>) {
+    setDraft((current) => ({
+      messageId,
+      rating: current.messageId === messageId ? current.rating : 0,
+      comment: current.messageId === messageId ? current.comment : "",
+      ...updates,
+    }));
+  }
 
   function handleSubmit() {
     const body = {
       ...(rating > 0 ? { rating } : {}),
       ...(comment.trim() ? { comment: comment.trim() } : {}),
     };
+
     submitFeedback.mutate(
       { targetType: "message", targetId: messageId, ...body },
       {
@@ -118,12 +130,18 @@ export function ChatFeedbackButton() {
             <span className="text-base-content/70 text-xs font-medium">
               {t("chat.feedback.rating")}
             </span>
-            <StarPicker value={rating} onChange={setRating} readOnly={hasFeedback} />
+            <StarPicker
+              value={rating}
+              onChange={(value) => updateDraft({ rating: value })}
+              readOnly={hasFeedback}
+            />
           </div>
+
           <div className="flex flex-col gap-1.5">
             <span className="text-base-content/70 text-xs font-medium">
               {t("chat.feedback.comment")}
             </span>
+
             {hasFeedback ? (
               <p className="text-sm wrap-anywhere whitespace-pre-wrap">
                 {comment || t("chat.feedback.noComment")}
@@ -131,7 +149,7 @@ export function ChatFeedbackButton() {
             ) : (
               <textarea
                 value={comment}
-                onChange={(e) => setComment(e.target.value)}
+                onChange={(e) => updateDraft({ comment: e.target.value })}
                 rows={3}
                 placeholder={t("chat.feedback.commentPlaceholder")}
                 className="textarea textarea-bordered w-full text-sm"

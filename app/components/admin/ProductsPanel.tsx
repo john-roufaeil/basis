@@ -19,19 +19,20 @@ import type { AdminProduct, AdminProductCreateBody } from "@/types/admin";
 
 type ActiveFilter = "" | "active" | "inactive";
 
-/** Only super_admin can write; the backend answers 403 for reviewers. */
 export function ProductsPanel({ canWrite }: { canWrite: boolean }) {
   const { t } = useTranslation();
   const [offset, setOffset] = useState(0);
   const [activeFilter, setActiveFilter] = useState<ActiveFilter>("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const debouncedCategoryFilter = useDebouncedValue(categoryFilter);
+
   const query = useAdminProducts({
     limit: ADMIN_PAGE_SIZE,
     offset,
     is_active: activeFilter ? activeFilter === "active" : undefined,
     category: debouncedCategoryFilter || undefined,
   });
+
   const deleteMutation = useDeleteAdminProduct();
   const confirm = useConfirmStore((s) => s.confirm);
 
@@ -90,6 +91,7 @@ export function ProductsPanel({ canWrite }: { canWrite: boolean }) {
                 {t("admin.products.filterStatus.inactive")}
               </option>
             </select>
+
             <input
               type="text"
               value={categoryFilter}
@@ -120,6 +122,7 @@ export function ProductsPanel({ canWrite }: { canWrite: boolean }) {
               {canWrite && <th className="text-end">{t("admin.columns.actions")}</th>}
             </tr>
           </thead>
+
           <tbody>
             {query.data?.results.map((product) => (
               <tr key={product.id}>
@@ -139,6 +142,7 @@ export function ProductsPanel({ canWrite }: { canWrite: boolean }) {
                         </a>
                       )}
                     </span>
+
                     {product.description && (
                       <span className="text-base-content/60 line-clamp-2 max-w-md text-xs">
                         {product.description}
@@ -146,6 +150,7 @@ export function ProductsPanel({ canWrite }: { canWrite: boolean }) {
                     )}
                   </div>
                 </td>
+
                 <td>
                   <div className="flex max-w-48 flex-wrap gap-1">
                     {product.categories.map((c) => (
@@ -158,6 +163,7 @@ export function ProductsPanel({ canWrite }: { canWrite: boolean }) {
                     ))}
                   </div>
                 </td>
+
                 <td>
                   <div className="flex max-w-48 flex-wrap gap-1">
                     {product.tags.map((tag) => (
@@ -170,6 +176,7 @@ export function ProductsPanel({ canWrite }: { canWrite: boolean }) {
                     ))}
                   </div>
                 </td>
+
                 <td>
                   <span
                     className={`badge badge-sm shrink-0 whitespace-nowrap ${
@@ -181,7 +188,9 @@ export function ProductsPanel({ canWrite }: { canWrite: boolean }) {
                       : t("admin.products.inactive")}
                   </span>
                 </td>
+
                 <td>{formatDate(product.created_at)}</td>
+
                 {canWrite && (
                   <td>
                     <div className="flex justify-end gap-1">
@@ -195,6 +204,7 @@ export function ProductsPanel({ canWrite }: { canWrite: boolean }) {
                           <Pencil data-no-flip className="size-4" />
                         </button>
                       </Tooltip>
+
                       <Tooltip content={t("actions.delete", { name: product.title })}>
                         <button
                           type="button"
@@ -213,12 +223,12 @@ export function ProductsPanel({ canWrite }: { canWrite: boolean }) {
           </tbody>
         </table>
       </AdminPanelShell>
+
       <ProductFormModal ref={dialogRef} editing={editing} />
     </>
   );
 }
 
-/** Comma/newline-separated text fields keep the form simple for array inputs. */
 interface ProductFormValues {
   title: string;
   description: string;
@@ -283,21 +293,26 @@ function ProductFormModal({
       external_link: values.external_link || undefined,
       is_active: values.is_active,
     };
+
     try {
       if (editing) {
         await updateMutation.mutateAsync({ id: editing.id, body });
       } else {
-        // Embedding seed texts are create-time only — the backend has no
-        // endpoint to add problem statements to an existing product.
         const statements = toList(values.problem_statements);
+
         await createMutation.mutateAsync(
           statements.length ? { ...body, problem_statements: statements } : body,
         );
       }
+
       ref.current?.close();
     } catch {
       // Toast already shown; keep the modal open so input isn't lost.
     }
+  }
+
+  function onFormSubmit(event: React.FormEvent<HTMLFormElement>) {
+    void handleSubmit(onSubmit)(event);
   }
 
   return (
@@ -314,6 +329,7 @@ function ProductFormModal({
           >
             {t("actions.submit")}
           </Button>
+
           <button
             type="button"
             className="btn btn-ghost"
@@ -326,7 +342,7 @@ function ProductFormModal({
     >
       <form
         id="admin-product-form"
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={onFormSubmit}
         className="flex flex-col gap-3"
       >
         <label className="flex flex-col gap-1">
@@ -338,6 +354,7 @@ function ProductFormModal({
             {...register("title")}
           />
         </label>
+
         <label className="flex flex-col gap-1">
           <span className="label-text">{t("admin.products.columns.description")}</span>
           <textarea
@@ -346,6 +363,7 @@ function ProductFormModal({
             {...register("description")}
           />
         </label>
+
         <label className="flex flex-col gap-1">
           <span className="label-text">{t("admin.products.columns.categories")}</span>
           <input
@@ -355,6 +373,7 @@ function ProductFormModal({
             {...register("categories")}
           />
         </label>
+
         <label className="flex flex-col gap-1">
           <span className="label-text">{t("admin.products.columns.tags")}</span>
           <input
@@ -364,6 +383,7 @@ function ProductFormModal({
             {...register("tags")}
           />
         </label>
+
         <label className="flex flex-col gap-1">
           <span className="label-text">{t("admin.products.columns.externalLink")}</span>
           <input
@@ -373,6 +393,7 @@ function ProductFormModal({
             {...register("external_link")}
           />
         </label>
+
         {!editing && (
           <label className="flex flex-col gap-1">
             <span className="label-text">{t("admin.products.problemStatements")}</span>
@@ -384,6 +405,7 @@ function ProductFormModal({
             />
           </label>
         )}
+
         <label className="flex items-center gap-2">
           <input
             type="checkbox"

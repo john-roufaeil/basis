@@ -57,11 +57,12 @@ export function BankStatementsTab() {
 
   // The modal is keyed on selectedId, so switching statements remounts it with a new
   // <dialog> node. Calling showModal() synchronously in openDetail would fire on the
-  // old node just before it's replaced, so defer to an effect keyed on openNonce
-  // (not selectedId, so re-selecting the same id doesn't reopen without a fresh call).
+  // old node just before it's replaced, so defer to an effect keyed on openNonce and
+  // selectedId — openNonce makes re-selecting the same id (where selectedId stays the
+  // same) still reopen on a fresh call.
   useEffect(() => {
     if (selectedId) detailModalRef.current?.showModal();
-  }, [openNonce]);
+  }, [openNonce, selectedId]);
 
   return (
     <PagedListSection

@@ -1,33 +1,40 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+
+const EMPTY_SELECTION = new Set<string>();
 
 /**
- * Selection state for a paged list's checkboxes. `resetKey` should change
- * whenever the current page's row identity changes (page number, filters,
- * page size) so a stale selection never survives onto a different set of
- * rows — selection is page-scoped, not "select all across every page".
+ * Selection state for a paged list's checkboxes.
+ * Selection resets automatically when resetKey changes.
  */
 export function useRowSelection(resetKey: string) {
-  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [selection, setSelection] = useState<{
+    resetKey: string;
+    selected: Set<string>;
+  }>(() => ({
+    resetKey,
+    selected: new Set(),
+  }));
 
-  useEffect(() => {
-    setSelected(new Set());
-  }, [resetKey]);
+  const selected = selection.resetKey === resetKey ? selection.selected : EMPTY_SELECTION;
 
   function toggle(id: string) {
-    setSelected((prev) => {
-      const next = new Set(prev);
+    setSelection((current) => {
+      const next =
+        current.resetKey === resetKey ? new Set(current.selected) : new Set<string>();
+
       if (next.has(id)) next.delete(id);
       else next.add(id);
-      return next;
+
+      return { resetKey, selected: next };
     });
   }
 
   function selectAll(ids: string[]) {
-    setSelected(new Set(ids));
+    setSelection({ resetKey, selected: new Set(ids) });
   }
 
   function clear() {
-    setSelected(new Set());
+    setSelection({ resetKey, selected: new Set() });
   }
 
   return { selected, toggle, selectAll, clear };

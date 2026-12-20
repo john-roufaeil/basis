@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useState } from "react";
+import { forwardRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { OptionCard } from "@/components/onboarding/OptionCard";
 import { CategoryLabel } from "@/components/shared/CategoryLabel";
@@ -10,15 +10,6 @@ import { useStarterTemplates, useUpdateBudget } from "@/queries/budget";
 import { closeDialog } from "@/lib/close-dialog";
 import type { StarterTemplate } from "@/types/budget";
 
-/**
- * Lets a signed-in user replace their whole plan's allocations by picking a
- * different starter template — the same GET /budget/starter-templates
- * onboarding reads from (AllowAny, so it works pre- and post-login alike),
- * just surfaced again post-onboarding. Unlike AllocationsEditModal (which
- * tweaks individual percentages), choosing here fully replaces the category
- * set, same "full replacement, not a merge" convention as PATCH /budget's
- * `allocations` field generally.
- */
 export const ChangeTemplateModal = forwardRef<
   HTMLDialogElement,
   { currentTemplateKey: string | null }
@@ -26,14 +17,19 @@ export const ChangeTemplateModal = forwardRef<
   const { t } = useTranslation();
   const { data: templates, isPending, isError, refetch } = useStarterTemplates();
   const updateBudget = useUpdateBudget();
-  const [selectedKey, setSelectedKey] = useState<string | null>(currentTemplateKey);
 
-  // Re-seed the selection each time the modal's starting point changes (the
-  // dialog element persists across opens) — same convention as
-  // AllocationsEditModal/CategoryFormModal.
-  useEffect(() => {
-    setSelectedKey(currentTemplateKey);
-  }, [currentTemplateKey]);
+  const [selection, setSelection] = useState<{
+    templateKey: string | null;
+    selectedKey: string | null;
+  }>({
+    templateKey: currentTemplateKey,
+    selectedKey: currentTemplateKey,
+  });
+
+  const selectedKey =
+    selection.templateKey === currentTemplateKey
+      ? selection.selectedKey
+      : currentTemplateKey;
 
   function closeModal() {
     closeDialog(ref);
@@ -42,13 +38,14 @@ export const ChangeTemplateModal = forwardRef<
   function apply() {
     const template = templates?.find((tpl) => tpl.template_key === selectedKey);
     if (!template) return;
+
     updateBudget.mutate(
       {
         selected_template_key: template.template_key,
         allocations: template.allocations,
         changed_via: "dashboard",
       },
-      { onSuccess: () => closeModal() },
+      { onSuccess: closeModal },
     );
   }
 
@@ -79,6 +76,7 @@ export const ChangeTemplateModal = forwardRef<
         <p className="text-base-content/60 text-sm">
           {t("dashboard.budget.changeTemplateWarning")}
         </p>
+
         {isPending ? (
           <ListSkeleton rows={3} />
         ) : isError || !templates ? (
@@ -93,7 +91,12 @@ export const ChangeTemplateModal = forwardRef<
                 key={tpl.template_key}
                 template={tpl}
                 selected={selectedKey === tpl.template_key}
-                onClick={() => setSelectedKey(tpl.template_key)}
+                onClick={() =>
+                  setSelection({
+                    templateKey: currentTemplateKey,
+                    selectedKey: tpl.template_key,
+                  })
+                }
               />
             ))}
           </div>
@@ -112,10 +115,6 @@ function TemplateOption({
   selected: boolean;
   onClick: () => void;
 }) {
-  // Highest allocation first — a glance at the badges should lead with what
-  // the template actually prioritizes, not whatever order the API happens
-  // to return. `.slice()` first: `.allocations` is query-cache data, sorting
-  // it in place would mutate what other renders/consumers see.
   const sortedAllocations = template.allocations
     .slice()
     .sort((a, b) => b.allocated_percentage - a.allocated_percentage);

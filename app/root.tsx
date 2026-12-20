@@ -14,18 +14,12 @@ import "@/i18n";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { useTranslation } from "react-i18next";
-import { useRef } from "react";
+import { useState } from "react";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
-  // Captured once and never recomputed — this <title> is only the
-  // pre-hydration/SSR fallback; usePageTitle owns document.title for every
-  // real route from then on. Layout re-renders on every navigation (its
-  // `children` prop changes via <Outlet>), and re-running t("app.name")
-  // there raced usePageTitle's own effect, flashing the tab title down to
-  // just the bare app name between the old and new page titles.
-  const initialTitleRef = useRef<string>(undefined);
-  if (initialTitleRef.current === undefined) initialTitleRef.current = t("app.name");
+  const [initialTitle] = useState(() => t("app.name"));
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -36,14 +30,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
         <script
-          // Applied synchronously before paint so the dark surface never flashes light first.
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var s=localStorage.getItem("nbe_theme");var t=s?JSON.parse(s).state.theme:"light";if(t==="dark"){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}}catch(e){}})();`,
           }}
         />
       </head>
       <body suppressHydrationWarning>
-        <title>{initialTitleRef.current}</title>
+        <title>{initialTitle}</title>
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -69,6 +62,7 @@ export default function App() {
   useStackedModals();
   useButtonRipple();
   useLanguageSwitchWatcher();
+
   return (
     <QueryClientProvider client={queryClient}>
       <NavigationProgressBar />

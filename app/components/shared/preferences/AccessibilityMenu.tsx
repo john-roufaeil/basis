@@ -24,10 +24,18 @@ export function AccessibilityMenu() {
   const resetFontSize = useAccessibilityStore((s) => s.resetFontSize);
   const toggleHighContrast = useAccessibilityStore((s) => s.toggleHighContrast);
 
-  // Local, instant slider value — decoupled from the store so dragging doesn't
-  // trigger a global font-size reflow on every pointermove tick.
-  const [sliderValue, setSliderValue] = useState(fontScale);
-  useEffect(() => setSliderValue(fontScale), [fontScale]);
+  const [sliderState, setSliderState] = useState({
+    fontScale,
+    value: fontScale,
+  });
+
+  // Use the store value when it changes externally; otherwise preserve the
+  // local slider value while the user is dragging.
+  const sliderValue = sliderState.fontScale === fontScale ? sliderState.value : fontScale;
+
+  function handleSliderChange(value: number) {
+    setSliderState({ fontScale, value });
+  }
 
   useEffect(() => {
     const html = document.documentElement;
@@ -104,7 +112,7 @@ export function AccessibilityMenu() {
               <FontSizeControl
                 fontScale={fontScale}
                 sliderValue={sliderValue}
-                onSliderChange={setSliderValue}
+                onSliderChange={handleSliderChange}
                 onCommit={setFontScale}
                 onIncrease={increaseFontSize}
                 onDecrease={decreaseFontSize}

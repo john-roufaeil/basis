@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { CheckCircle2, XCircle, Info, X } from "lucide-react";
 import { Tooltip } from "@/components/shared/Tooltip";
 import {
@@ -25,18 +25,18 @@ function ToastItem({ toast }: { toast: Toast }) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const Icon = VARIANT_ICONS[toast.variant];
 
-  function startTimer() {
+  const startTimer = useCallback(() => {
     timerRef.current = setTimeout(() => dismiss(toast.id), TOAST_DURATION_MS);
-  }
+  }, [dismiss, toast.id]);
 
-  function clearTimer() {
+  const clearTimer = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
-  }
+  }, []);
 
   useEffect(() => {
     startTimer();
     return clearTimer;
-  }, [toast.id]);
+  }, [startTimer, clearTimer]);
 
   return (
     <div

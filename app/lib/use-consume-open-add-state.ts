@@ -24,5 +24,5 @@ export function useConsumeOpenAddState(open: () => void) {
       // the modal on a later back/forward navigation to this entry.
       window.history.replaceState(null, "", location.pathname);
     }
-  }, [location]);
+  }, [location, open]);
 }

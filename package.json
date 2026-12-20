@@ -3,11 +3,6 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.34.10",
-  "pnpm": {
-    "overrides": {
-      "eslint-plugin-react-hooks>zod-validation-error": "^4.0.2"
-    }
-  },
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",

@@ -125,10 +125,22 @@ export default function Onboarding() {
   // selected template's allocations for the create-budget call.
   const { data: templates } = useStarterTemplates();
 
-  const prevStepRef = useRef(step);
-  const prevStep = prevStepRef.current;
-  const direction = step >= prevStep ? 1 : -1;
-  prevStepRef.current = step;
+  const [stepTransition, setStepTransition] = useState({
+    currentStep: step,
+    previousStep: step,
+    direction: 1,
+  });
+
+  if (stepTransition.currentStep !== step) {
+    setStepTransition({
+      currentStep: step,
+      previousStep: stepTransition.currentStep,
+      direction: step >= stepTransition.currentStep ? 1 : -1,
+    });
+  }
+
+  const prevStep = stepTransition.previousStep;
+  const direction = stepTransition.direction;
   const isRtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
   const enterX = 16 * direction * (isRtl ? -1 : 1);
 

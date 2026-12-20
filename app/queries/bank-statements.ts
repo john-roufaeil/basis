@@ -38,13 +38,17 @@ function useInvalidateAccountsOnProcessed(
 ) {
   const queryClient = useQueryClient();
   const prevStatuses = useRef(new Map<string, BankStatementStatus>());
-  // A single joined key, not one dep per status: the list's length changes as
-  // statements are added/removed, and useEffect's dep array must stay a fixed
-  // size across renders of the same hook instance.
-  const statusesKey = statuses.map((s) => `${s.id}:${s.status}`).join(",");
+  // A single serialized key, not one dep per status: the list's length changes
+  // as statements are added/removed, and useEffect's dep array must stay a
+  // fixed size across renders of the same hook instance.
+  const statusesKey = JSON.stringify(statuses);
   useEffect(() => {
+    const currentStatuses = JSON.parse(statusesKey) as {
+      id: string;
+      status: BankStatementStatus;
+    }[];
     let becameProcessed = false;
-    for (const { id, status } of statuses) {
+    for (const { id, status } of currentStatuses) {
       if (status === "processed" && prevStatuses.current.get(id) === "processing") {
         becameProcessed = true;
       }

@@ -18,16 +18,17 @@ import type { AdminCategory, AdminCategoryCreateBody } from "@/types/admin";
 
 type TypeFilter = "" | "income" | "expense";
 
-/** Only super_admin can write; the backend answers 403 for reviewers. */
 export function CategoriesPanel({ canWrite }: { canWrite: boolean }) {
   const { t } = useTranslation();
   const [offset, setOffset] = useState(0);
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("");
+
   const query = useAdminCategories({
     limit: ADMIN_PAGE_SIZE,
     offset,
     category_type: typeFilter || undefined,
   });
+
   const deleteMutation = useDeleteAdminCategory();
   const confirm = useConfirmStore((s) => s.confirm);
 
@@ -148,6 +149,7 @@ export function CategoriesPanel({ canWrite }: { canWrite: boolean }) {
           </tbody>
         </table>
       </AdminPanelShell>
+
       <CategoryFormModal ref={dialogRef} editing={editing} />
     </>
   );
@@ -174,26 +176,35 @@ function CategoryFormModal({
 
   const { register, handleSubmit, reset } = useForm<CategoryFormValues>();
 
-  // Re-seed the form each time the target changes (create ⇄ edit, or a
-  // different row) — the dialog element persists across opens.
   useEffect(() => {
     reset(
-      editing ?? { name: "", label: "", category_type: "expense", is_fallback: false },
+      editing ?? {
+        name: "",
+        label: "",
+        category_type: "expense",
+        is_fallback: false,
+      },
     );
   }, [editing, reset]);
 
   async function onSubmit(values: CategoryFormValues) {
     const body: AdminCategoryCreateBody = values;
+
     try {
       if (editing) {
         await updateMutation.mutateAsync({ id: editing.id, body });
       } else {
         await createMutation.mutateAsync(body);
       }
+
       ref.current?.close();
     } catch {
       // Toast already shown; keep the modal open so input isn't lost.
     }
+  }
+
+  function onFormSubmit(event: React.FormEvent<HTMLFormElement>) {
+    void handleSubmit(onSubmit)(event);
   }
 
   return (
@@ -222,7 +233,7 @@ function CategoryFormModal({
     >
       <form
         id="admin-category-form"
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={onFormSubmit}
         className="flex flex-col gap-3"
       >
         <label className="flex flex-col gap-1">
@@ -238,6 +249,7 @@ function CategoryFormModal({
             {t("admin.categories.nameHint")}
           </span>
         </label>
+
         <label className="flex flex-col gap-1">
           <span className="label-text">{t("admin.categories.columns.label")}</span>
           <input
@@ -248,6 +260,7 @@ function CategoryFormModal({
             {...register("label")}
           />
         </label>
+
         <label className="flex flex-col gap-1">
           <span className="label-text">{t("admin.categories.columns.type")}</span>
           <select
@@ -258,6 +271,7 @@ function CategoryFormModal({
             <option value="income">{t("admin.categories.types.income")}</option>
           </select>
         </label>
+
         <label className="flex items-center gap-2">
           <input
             type="checkbox"

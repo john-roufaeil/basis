@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import type { ComponentType, CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { ComponentType } from "react";
 import { Loader2, TriangleAlert, CircleCheck, ClockCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { BankStatement } from "@/types/bank-statement";
@@ -13,20 +13,15 @@ function StatusPill({
   icon: Icon,
   spin,
   label,
-  style,
-  className = "",
 }: {
   tone: string;
   icon: ComponentType<{ className?: string; "data-no-flip"?: boolean }>;
   spin?: boolean;
   label: string;
-  style?: CSSProperties;
-  className?: string;
 }) {
   return (
     <span
-      style={style}
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${tone} ${className}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${tone}`}
     >
       <Icon data-no-flip className={`size-3.5 ${spin ? "animate-spin" : ""}`} />
       {label}
@@ -36,32 +31,37 @@ function StatusPill({
 
 export function BankStatementStatusBadge({ doc }: { doc: BankStatement }) {
   const { t } = useTranslation();
-  const [showProcessed, setShowProcessed] = useState(false);
-  const [fading, setFading] = useState(false);
+  const approvedAt = doc.approved ? doc.approvedAt : undefined;
+
+  const [expiredApproval, setExpiredApproval] = useState<number>();
+  const badgeRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (!doc.approved || !doc.approvedAt) {
-      setShowProcessed(false);
-      return;
-    }
-    const elapsed = Date.now() - doc.approvedAt;
-    const remaining = PROCESSED_BADGE_DURATION_MS - elapsed;
-    if (remaining <= 0) {
-      setShowProcessed(false);
-      return;
-    }
-    setShowProcessed(true);
-    setFading(false);
-    const fadeTimer = setTimeout(
-      () => setFading(true),
-      Math.max(remaining - PROCESSED_BADGE_FADE_MS, 0),
+    if (approvedAt == null) return;
+
+    const remaining = PROCESSED_BADGE_DURATION_MS - (Date.now() - approvedAt);
+
+    const timer = window.setTimeout(
+      () => setExpiredApproval(approvedAt),
+      Math.max(remaining, 0),
     );
-    const hideTimer = setTimeout(() => setShowProcessed(false), remaining);
+
+    let animation: Animation | undefined;
+
+    if (remaining > 0 && badgeRef.current) {
+      animation = badgeRef.current.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: PROCESSED_BADGE_FADE_MS,
+        delay: Math.max(remaining - PROCESSED_BADGE_FADE_MS, 0),
+        easing: "ease",
+        fill: "forwards",
+      });
+    }
+
     return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(hideTimer);
+      window.clearTimeout(timer);
+      animation?.cancel();
     };
-  }, [doc.approved, doc.approvedAt]);
+  }, [approvedAt]);
 
   if (doc.status === "uploading" || doc.status === "processing") {
     return (
@@ -73,6 +73,7 @@ export function BankStatementStatusBadge({ doc }: { doc: BankStatement }) {
       />
     );
   }
+
   if (doc.status === "failed") {
     return (
       <StatusPill
@@ -82,6 +83,7 @@ export function BankStatementStatusBadge({ doc }: { doc: BankStatement }) {
       />
     );
   }
+
   if (!doc.approved) {
     return (
       <StatusPill
@@ -91,14 +93,18 @@ export function BankStatementStatusBadge({ doc }: { doc: BankStatement }) {
       />
     );
   }
-  if (!showProcessed) return null;
+
+  if (approvedAt == null || expiredApproval === approvedAt) {
+    return null;
+  }
+
   return (
-    <StatusPill
-      tone="bg-success/10 text-success"
-      icon={CircleCheck}
-      label={t("bankStatements.status.processed")}
-      style={{ transitionDuration: `${PROCESSED_BADGE_FADE_MS}ms` }}
-      className={`transition-opacity ${fading ? "opacity-0" : "opacity-100"}`}
-    />
+    <span ref={badgeRef} className="inline-flex">
+      <StatusPill
+        tone="bg-success/10 text-success"
+        icon={CircleCheck}
+        label={t("bankStatements.status.processed")}
+      />
+    </span>
   );
 }

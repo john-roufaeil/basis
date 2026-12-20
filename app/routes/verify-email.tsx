@@ -25,42 +25,66 @@ export default function VerifyEmail() {
   const { t, i18n } = useTranslation();
   usePageTitle(t("verifyEmail.title"));
   useSyncHtmlDir();
+
   const navigate = useNavigate();
   const canGoBack = useCanGoBack();
   const [searchParams] = useSearchParams();
-  const confirmMutation = useConfirmEmailVerification();
-  const [status, setStatus] = useState<"pending" | "success" | "invalid">("pending");
+  const { mutateAsync } = useConfirmEmailVerification();
+
+  const [verificationStatus, setVerificationStatus] = useState<
+    "pending" | "success" | "invalid"
+  >("pending");
+
   const submitted = useRef(false);
   const hasSession = useAuthStore((s) => s.isAuthenticated && s.accessToken !== null);
-  const [secondsLeft, setSecondsLeft] = useState(REDIRECT_SECONDS);
 
   const ticket = searchParams.get("t");
+  const status = ticket ? verificationStatus : "invalid";
+
+  const countdownKey = `${status}:${i18n.language}`;
+  const [countdown, setCountdown] = useState({
+    key: countdownKey,
+    secondsLeft: REDIRECT_SECONDS,
+  });
+
+  if (countdown.key !== countdownKey) {
+    setCountdown({
+      key: countdownKey,
+      secondsLeft: REDIRECT_SECONDS,
+    });
+  }
+
+  const secondsLeft =
+    countdown.key === countdownKey ? countdown.secondsLeft : REDIRECT_SECONDS;
 
   useEffect(() => {
-    if (submitted.current) return;
-    if (!ticket) {
-      setStatus("invalid");
-      return;
-    }
+    if (submitted.current || !ticket) return;
+
     submitted.current = true;
-    confirmMutation
-      .mutateAsync({ t: ticket })
-      .then(() => setStatus("success"))
-      .catch(() => setStatus("invalid"));
-  }, [ticket]);
+
+    mutateAsync({ t: ticket })
+      .then(() => setVerificationStatus("success"))
+      .catch(() => setVerificationStatus("invalid"));
+  }, [ticket, mutateAsync]);
 
   // Auto-redirect a few seconds after a successful verification, with a
   // visible countdown, rather than leaving the user stranded on a success
   // page with nothing to do but click a button.
   useEffect(() => {
     if (status !== "success") return;
-    setSecondsLeft(REDIRECT_SECONDS);
+
     const lang = SUPPORTED_LANGUAGES.includes(i18n.language as SupportedLanguage)
       ? (i18n.language as SupportedLanguage)
       : DEFAULT_LANGUAGE;
+
     const interval = setInterval(() => {
-      setSecondsLeft((seconds) => seconds - 1);
+      setCountdown((current) =>
+        current.key === countdownKey
+          ? { ...current, secondsLeft: current.secondsLeft - 1 }
+          : current,
+      );
     }, 1000);
+
     const timeout = setTimeout(() => {
       navigate(
         localizedPath(
@@ -70,11 +94,12 @@ export default function VerifyEmail() {
         { replace: true },
       );
     }, REDIRECT_SECONDS * 1000);
+
     return () => {
       clearInterval(interval);
       clearTimeout(timeout);
     };
-  }, [status, hasSession, i18n.language, navigate]);
+  }, [status, hasSession, i18n.language, navigate, countdownKey]);
 
   return (
     <AuthLayout>
@@ -85,6 +110,7 @@ export default function VerifyEmail() {
             <p className="text-base-content/70">{t("verifyEmail.pending")}</p>
           </>
         )}
+
         {status === "success" && (
           <>
             <CheckCircle2 className="text-success size-12" />
@@ -96,6 +122,7 @@ export default function VerifyEmail() {
             <GoHomeOrSignInLink className="btn btn-primary" />
           </>
         )}
+
         {status === "invalid" && (
           <>
             <XCircle className="text-error size-12" />

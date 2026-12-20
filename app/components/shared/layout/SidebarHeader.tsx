@@ -68,7 +68,7 @@ export function SidebarHeader({
           <BrandLogo
             variant="full"
             alt={t("app.brand")}
-            className={`h-auto w-36 ${effectiveCollapsed ? "lg:hidden" : ""}`}
+            className={`my-4 h-auto w-36 scale-90 ${effectiveCollapsed ? "lg:hidden" : ""}`}
           />
         </Link>
       </Tooltip>
@@ -78,17 +78,24 @@ export function SidebarHeader({
           (off-canvas drawer, hamburger-openable) treatment — that layout has
           no persistent sidebar to collapse/expand in the first place. */}
       {!isForcedMobile && (
-        <button
-          className="btn btn-square btn-ghost btn-sm hidden shrink-0 lg:flex"
-          onClick={onToggleCollapse}
-          aria-label="Toggle Sidebar"
+        <Tooltip
+          content={effectiveCollapsed ? t("nav.expandSidebar") : t("nav.collapseSidebar")}
+          position="end"
         >
-          {effectiveCollapsed ? (
-            <PanelLeftOpen className="size-5" />
-          ) : (
-            <PanelLeftClose className="size-5" />
-          )}
-        </button>
+          <button
+            className="btn btn-square btn-ghost btn-sm hidden shrink-0 lg:flex"
+            onClick={onToggleCollapse}
+            aria-label={
+              effectiveCollapsed ? t("nav.expandSidebar") : t("nav.collapseSidebar")
+            }
+          >
+            {effectiveCollapsed ? (
+              <PanelLeftOpen className="size-5" />
+            ) : (
+              <PanelLeftClose className="size-5" />
+            )}
+          </button>
+        </Tooltip>
       )}
     </div>
   );

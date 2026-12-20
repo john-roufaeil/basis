@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useForm, useFieldArray, Controller } from "react-hook-form";
+import { useForm, useFieldArray, Controller, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
@@ -213,7 +213,6 @@ function TemplateFormModal({
     control,
     register,
     handleSubmit,
-    watch,
     reset,
     formState: { errors, isValid },
   } = useForm<TemplateFormValues>({
@@ -231,7 +230,7 @@ function TemplateFormModal({
     reset(toDraft(editing));
   }, [editing, reset]);
 
-  const rows = watch("rows");
+  const rows = useWatch({ control, name: "rows" });
   const total = round2(rows.reduce((sum, d) => sum + (Number(d.percentage) || 0), 0));
   const remaining = round2(100 - total);
   const usedCategories = new Set(rows.map((r) => r.category).filter(Boolean));
@@ -264,6 +263,10 @@ function TemplateFormModal({
     } catch {
       // Toast already shown; keep the modal open so input isn't lost.
     }
+  }
+
+  function onFormSubmit(event: React.FormEvent<HTMLFormElement>) {
+    void handleSubmit(onSubmit)(event);
   }
 
   const blockedReason =
@@ -300,7 +303,7 @@ function TemplateFormModal({
     >
       <form
         id="admin-template-form"
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={onFormSubmit}
         className="flex flex-col gap-3"
       >
         <label className="flex flex-col gap-1">

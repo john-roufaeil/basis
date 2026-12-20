@@ -107,7 +107,7 @@ export function useTransactionForm(
     mode: "onChange",
     defaultValues: emptyValues(),
   });
-  const { control, handleSubmit, watch, setValue, reset, formState } = form;
+  const { control, handleSubmit, setValue, reset, formState } = form;
 
   useEffect(() => {
     if (editing) {

@@ -1,4 +1,4 @@
-import { forwardRef, useEffect } from "react";
+import { forwardRef, useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -50,8 +50,10 @@ export const AllocationsEditModal = forwardRef<
   const { t } = useTranslation();
   const updateBudget = useUpdateBudget();
   const { data: taxonomy } = useCategories();
-  const isFallbackCategory = (name: string) =>
-    taxonomy?.find((c) => c.name === name)?.isFallback ?? false;
+  const isFallbackCategory = useCallback(
+    (name: string) => taxonomy?.find((c) => c.name === name)?.isFallback ?? false,
+    [taxonomy],
+  );
 
   const schema = z
     .object({
@@ -90,7 +92,7 @@ export const AllocationsEditModal = forwardRef<
 
   useEffect(() => {
     reset({ rows: toDraft(allocations, isFallbackCategory) });
-  }, [allocations, reset, taxonomy]);
+  }, [allocations, reset, isFallbackCategory]);
 
   const rows = watch("rows");
   const total = round2(rows.reduce((sum, d) => sum + (Number(d.percentage) || 0), 0));

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { createElement, useRef } from "react";
 import type { BudgetCategory, DashboardPeriod } from "@/types/dashboard";
 import { PieChart, Pencil, LayoutTemplate, TriangleAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -26,7 +26,7 @@ function BudgetRow({
   const formatN = useNumberDisplay();
   const pct = Math.min(100, Math.round((category.spent / category.budget) * 100));
   const isOver = category.spent > category.budget;
-  const Icon = categoryIcon(category.name);
+  const icon = categoryIcon(category.name);
 
   return (
     <li>
@@ -57,7 +57,10 @@ function BudgetRow({
                 className="size-2 shrink-0 rounded-full"
                 style={{ backgroundColor: color }}
               />
-              <Icon data-no-flip className="text-base-content/60 size-3.5 shrink-0" />
+              {createElement(icon, {
+                "data-no-flip": true,
+                className: "text-base-content/60 size-3.5 shrink-0",
+              })}
               {t(`common.categories.${category.name}`, category.name)}
             </span>
             <Money className="text-base-content/60 tabular-nums">
@@ -65,12 +68,14 @@ function BudgetRow({
               {t(`currency.${currency}`, currency)}
             </Money>
           </div>
+
           <div className="bg-base-200 h-2 w-full overflow-hidden rounded-full">
             <div
               className={`h-full rounded-full ${isOver ? "bg-error" : ""}`}
               style={{ width: `${pct}%`, backgroundColor: isOver ? undefined : color }}
             />
           </div>
+
           {isOver && (
             <p className="text-error flex items-center gap-1 text-xs">
               <TriangleAlert className="size-3.5" />
@@ -112,6 +117,7 @@ export function BudgetSplitCard({
         <h2 className="line-clamp-1 flex-1 text-sm font-semibold">
           {t("dashboard.budget.title")}
         </h2>
+
         {budget && (
           <Tooltip content={t("dashboard.budget.changeTemplate")}>
             <button
@@ -124,6 +130,7 @@ export function BudgetSplitCard({
             </button>
           </Tooltip>
         )}
+
         {budget && budget.allocations.length > 0 && (
           <Tooltip content={t("dashboard.budget.editAllocations")}>
             <button
@@ -137,8 +144,7 @@ export function BudgetSplitCard({
           </Tooltip>
         )}
       </div>
-      {/* Defensive: a plan with zero allocations would otherwise render an
-          empty donut, which reads as "your budget is all zeroes". */}
+
       {sortedCategories.length === 0 ? (
         <p className="text-base-content/50 py-6 text-center text-sm">
           {t("dashboard.budget.empty")}
@@ -158,6 +164,7 @@ export function BudgetSplitCard({
               {t(`currency.${currency}`, currency)} {t("dashboard.budget.allocated")}
             </p>
           </div>
+
           <ul className="flex w-full min-w-0 flex-col gap-4">
             {sortedCategories.map((category) => (
               <BudgetRow
@@ -171,7 +178,9 @@ export function BudgetSplitCard({
           </ul>
         </div>
       )}
+
       {budget && <AllocationsEditModal ref={modalRef} allocations={budget.allocations} />}
+
       {budget && (
         <ChangeTemplateModal
           ref={templateModalRef}
