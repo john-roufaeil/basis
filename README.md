@@ -181,7 +181,7 @@ For a deeper look at the design and internals, see the
 
 ### Requirements
 
-- **Node.js 22** (see `.nvmrc`)
+- **Node.js 22**
 - **pnpm 10** (the repo pins `pnpm@10.34.10` via `packageManager`)
 
 ### Installation
@@ -202,15 +202,6 @@ Open the local URL printed by the development server.
 | ------------------- | ---------------------------------------------------------------------- |
 | `VITE_API_BASE_URL` | Base URL the Axios clients point at (e.g. `http://localhost:8000`).    |
 | `VITE_ENABLE_MOCKS` | Set to `true` to register MSW and serve the mock API from the browser. |
-
-For a **mock-backed production demo build**, set both variables at build time:
-
-```bash
-VITE_ENABLE_MOCKS=true VITE_API_BASE_URL=http://localhost:8000 pnpm build
-```
-
-Without `VITE_ENABLE_MOCKS=true`, the mock worker is not registered and the app sends
-requests to `VITE_API_BASE_URL` directly (suitable for connecting a real backend).
 
 ### Available Scripts
 
