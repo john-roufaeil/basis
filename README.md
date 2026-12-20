@@ -83,7 +83,7 @@ The admin interface is available at:
 https://basis-advisor.vercel.app/en/admin
 ```
 
-Sign in with `admin@basis.com` (or `reviewer@basis.com`) and the shared demo password:  **`Demo1234!`**.
+Sign in with `admin@basis.com` (or `reviewer@basis.com`) and the shared demo password: **`Demo1234!`**.
 
 ---
 
@@ -97,8 +97,8 @@ Sign in with `admin@basis.com` (or `reviewer@basis.com`) and the shared demo pas
 
 ### Account Management
 
-| Preview                                        | Description                                                                                    |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Preview                                        | Description                                                                                         |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | ![Account Management](docs/assets/profile.png) | **Your bank accounts, organized.** A dedicated space for viewing and organizing financial accounts. |
 
 ### Transaction Management

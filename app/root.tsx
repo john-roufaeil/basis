@@ -16,6 +16,11 @@ import "./app.css";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 
+export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.ico" },
+  { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+];
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   const [initialTitle] = useState(() => t("app.name"));
@@ -25,8 +30,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <Meta />
         <Links />
         <script
