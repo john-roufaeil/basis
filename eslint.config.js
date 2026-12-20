@@ -6,12 +6,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: [
-      "build",
-      ".react-router",
-      "node_modules",
-      "public/mockServiceWorker.js",
-    ],
+    ignores: ["build", ".react-router", "node_modules", "public/mockServiceWorker.js"],
   },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
