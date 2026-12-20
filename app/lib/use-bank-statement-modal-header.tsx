@@ -20,6 +20,8 @@ export function useBankStatementModalHeader(doc: BankStatement | undefined) {
     icon: (
       <img
         draggable="false"
+        loading="lazy"
+        decoding="async"
         src={bankLogo}
         alt=""
         className="size-9 shrink-0 rounded-full object-cover select-none"

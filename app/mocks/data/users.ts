@@ -1,17 +1,16 @@
 import type { User } from "@/types/profile";
+import { DEMO_OMAR_EMAIL, DEMO_PASSWORD, DEMO_SARA_EMAIL } from "@/lib/constants/demo";
 
 export interface MockUser extends User {
   password: string;
 }
-
-export const DEMO_PASSWORD = "Demo1234!";
 
 export const users: MockUser[] = [
   {
     // Persona A: established, owns the fullest data set.
     id: "u-sara",
     name: "Sara Hassan",
-    email: "sara@basis.com",
+    email: DEMO_SARA_EMAIL,
     password: DEMO_PASSWORD,
     phone: "+201001234567",
     employment_status: "employed",
@@ -25,7 +24,7 @@ export const users: MockUser[] = [
     // Persona B: mid-way, thinner data.
     id: "u-omar",
     name: "Omar Khaled",
-    email: "omar@basis.com",
+    email: DEMO_OMAR_EMAIL,
     password: DEMO_PASSWORD,
     phone: "+201112345678",
     employment_status: "student",

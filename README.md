@@ -1,121 +1,93 @@
-# Basis
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/logo-dark.webp" />
+    <source media="(prefers-color-scheme: light)" srcset="public/logo.webp" />
+    <img src="public/logo.webp" alt="Basis" width="240" />
+  </picture>
 
-### Personal finance, made clearer.
+  <h3>Personal finance, made clearer.</h3>
 
-Basis is a personal finance platform frontend designed to bring everyday financial management into one clear, cohesive experience.
+  <p>
+    A bilingual, production-style personal finance frontend demo — bringing dashboards,
+    accounts, transactions, budgets, bank statements, and an AI financial assistant into
+    one cohesive experience.
+  </p>
 
-It brings together financial dashboards, account management, transaction tracking, budgeting, bank statement interfaces, and an AI assistant experience.
+[![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![React Router](https://img.shields.io/badge/React_Router-8-ca4245?logo=reactrouter&logoColor=white)](https://reactrouter.com)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![MSW](https://img.shields.io/badge/API-Mocked_with_MSW-ff6a33)](https://mswjs.io)
 
-**Basis is a rebranded frontend showcase derived from the ITI graduation project, NBE Financial Advisor.** This repository and its deployed website are intended exclusively to showcase my frontend engineering work and the application experience.
-
-> **Important:** Basis is a frontend-only demonstration. All backend functionality is mocked, including authentication, financial data, and API interactions. There are no real banking integrations, backend services, or production financial operations.
-
----
-
-## Project Background
-
-Basis originated from **NBE Financial Advisor**, developed as part of an ITI graduation project.
-
-The original project explored a personal financial advisor experience. Basis builds on its frontend by giving it an independent product identity, updated visual direction, and a standalone demonstration environment.
-
-The relationship between the projects is:
-
-- **Original project:** NBE Financial Advisor — the ITI graduation project.
-- **This project:** Basis — a rebranded and independently presented version of the original frontend.
-- **Purpose:** Showcase frontend development, UI implementation, application architecture, and the overall user experience.
-
-The original project and this repository serve different purposes. The original project provides the graduation-project context, while this repository focuses on presenting the frontend independently.
-
-**Original NBE project codebase:** https://github.com/john-roufaeil/nbe-financial-advisor-frontend
-
-**Basis repository:** This repository.
-
-**Basis website:** https://basis-advisor.vercel.app
+[**Live Demo**](https://basis-advisor.vercel.app) ·
+[**Engineering Documentation**](./DOCUMENTATION.md) ·
+[**Original Project**](https://github.com/john-roufaeil/nbe-financial-advisor-frontend)
+</div>
 
 ---
 
-## What Is This Repository For?
+## Overview
 
-This repository and the deployed Basis website are portfolio demonstrations, not a production financial product.
+**Basis** is a frontend-only demonstration of a complete personal finance web app. It is
+designed to showcase modern frontend engineering: a layered React architecture, strongly
+typed API contracts, thoughtful state management, accessible internationalized UI, and a
+simulated backend that makes the full product experience runnable without external services.
 
-They are intended to showcase:
+> **Demo notice:** Basis is a frontend showcase, not a production financial product. All
+> authentication, accounts, transactions, statements, budgets, and assistant responses are
+> simulated in the browser with Mock Service Worker (MSW). No real banks or backend services
+> are connected, and demo data may reset when you reload the page.
 
-- Building a multi-page React application.
-- Implementing complex, interactive user interfaces.
-- Organizing a frontend application into maintainable features.
-- Managing client-side and server-like state.
-- Integrating frontend screens with API contracts.
-- Simulating backend functionality through mocked HTTP requests.
-- Supporting English and Arabic, including RTL layouts.
-- Building a consistent responsive design system.
-- Implementing realistic application workflows without a live backend.
+### Highlights
 
-### What is mocked?
-
-All backend-dependent functionality is simulated within the frontend demonstration.
-
-| Functionality      | Implementation                               |
-| ------------------ | -------------------------------------------- |
-| Authentication     | Mock authentication flows and demo user      |
-| User sessions      | Simulated session behavior                   |
-| Financial accounts | Mock account data                            |
-| Transactions       | Simulated transaction records and operations |
-| Budgets            | Mock data and frontend workflows             |
-| Bank statements    | Demonstration data and interfaces            |
-| AI assistant       | Simulated behavior where applicable          |
-| API communication  | Mock Service Worker (MSW)                    |
-| Data persistence   | Demo persistence only, where implemented     |
-
-The application does not connect to real banks, process actual transactions, or provide verified financial recommendations.
+- **Full product workflows** — onboarding, sign-in, dashboard, accounts, transactions,
+  budgets, bank statements, investment plans, profile/settings, and an admin view.
+- **Mock API, real architecture** — the UI talks to feature API modules over Axios; MSW
+  intercepts those requests and serves realistic responses from in-memory fixtures.
+- **English & Arabic** — complete localization with RTL layout support and a translation
+  parity/usage check in CI-friendly scripts.
+- **Light & dark themes** — semantic design tokens built on Tailwind CSS v4 and DaisyUI v5.
+- **AI assistant interface** — a conversational experience powered by `assistant-ui`,
+  including streaming replies and structured financial-plan tool cards.
+- **Responsive and accessible** — mobile-first layouts, keyboard-friendly pickers and
+  dialogs, validation with Zod + React Hook Form, and reusable shared components.
 
 ---
 
-## The Experience
+## Live Demo
 
-Basis brings several aspects of personal finance together instead of making users navigate between disconnected tools.
+**Website:** https://basis-advisor.vercel.app
 
-```mermaid
-flowchart TD
-    A["Get Started"] --> B["Financial Dashboard"]
+### Demo Accounts
 
-    B --> C["Accounts"]
-    B --> D["Transactions"]
-    B --> E["Budgets"]
-    B --> F["Financial Assistant"]
-    B --> G["Bank Statements"]
+All demo accounts share the same password: **`Demo1234!`**
 
-    C --> H["Understand Financial Position"]
-    D --> H
-    E --> H
-    F --> H
-    G --> H
-```
+| Role             | Name        | Email                | Persona                                              |
+| ---------------- | ----------- | -------------------- | ---------------------------------------------------- |
+| Demo profile     | Sara Hassan | `sara@basis.com`     | Established profile with the fullest data set        |
+| Demo profile     | Omar Khaled | `omar@basis.com`     | Mid-way profile with a thinner data set              |
+| New user profile | Nour Adel   | `nour@basis.com`     | New user — starts with profile completion onboarding |
+| Administrator    | —           | `admin@basis.com`    | Super admin access to the admin dashboard            |
+| Reviewer         | —           | `reviewer@basis.com` | Reviewer access to the admin dashboard               |
 
-## Demo Access
-
-You can explore the application using the following public demo accounts.
-
-| Account       | Email                |
-| ------------- | -------------------- |
-| Demo User     | `sara@basis.com`     |
-| Demo User     | `omar@basis.com`     |
-| Demo User     | `nour@basis.com`     |
-| Administrator | `admin@basis.com`    |
-| Reviewer      | `reviewer@basis.com` |
-
-**Password for all accounts:** `Demo1234!`
+On mock-backed builds, the sign-in page includes a **Demo access** panel listing both demo
+profiles (Sara and Omar) with one-click **Use** actions that fill the form, plus a link to
+the admin sign-in with both admin accounts and a reminder that this is a demo and data may
+reset on reload.
 
 ### Admin Panel
 
-The administrative interface is available at:
+The admin interface is available at:
 
-`<base-url>/en/admin`
+```text
+<base-url>/en/admin
+```
 
-Sign in using `admin@basis.com` and the shared demo password.
+Sign in with `admin@basis.com` (or `reviewer@basis.com`) and the shared demo password.
 
-> **Note:** These are public mock credentials for demonstration purposes only. All accounts, authentication, and data are simulated. Do not use these credentials on any other service.
+---
 
-## The Experience
+## Product Tour
 
 ### Financial Dashboard
 
@@ -149,131 +121,193 @@ Sign in using `admin@basis.com` and the shared demo password.
 
 ### AI Financial Assistant
 
-A conversational interface that lets users explore their finances and interact with different financial scenarios.
+A conversational interface that lets users explore their finances and interact with
+different financial scenarios.
 
 | Preview                                                     | Assistant Capability                                                                                    |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | ![Spending Breakdown](docs/assets/spending-breakdown.png)   | **Spending Breakdown** — Explore spending patterns and understand how expenses are distributed.         |
 | ![Recent Transactions](docs/assets/recent-transactions.png) | **Recent Transactions** — Ask about recent financial activity and review transactions conversationally. |
-| ![Investment Planning](docs/assets/plan-investments.png)    | **Investment Planning** — Explore investment-planning scenarios through a conversational experience.    |
+| ![Investment Planning](docs/assets/plan-investment.png)     | **Investment Planning** — Explore investment-planning scenarios through a conversational experience.    |
 | ![Savings Planning](docs/assets/plan-savings.png)           | **Savings Planning** — Explore savings goals and possible ways to plan towards them.                    |
 
 ---
 
-## What Makes Basis Stand Out?
+## Tech Stack
 
-**One connected experience**
+| Area                 | Technologies                             |
+| -------------------- | ---------------------------------------- |
+| UI                   | React 19, TypeScript 5                   |
+| Routing              | React Router v8 (SPA mode)               |
+| Styling & Components | Tailwind CSS v4, DaisyUI v5              |
+| Server State         | TanStack Query v5                        |
+| Client State         | Zustand v5                               |
+| Forms & Validation   | React Hook Form, Zod                     |
+| HTTP Client          | Axios                                    |
+| Backend Simulation   | Mock Service Worker (MSW)                |
+| AI Interface         | assistant-ui, react-markdown, remark-gfm |
+| Localization         | i18next, react-i18next                   |
+| Icons & Fonts        | lucide-react, Inter, Tajawal             |
+| Build & Tooling      | Vite 8, React Compiler, pnpm 10          |
+| Code Quality         | ESLint, Prettier, Husky, lint-staged     |
 
-Accounts, transactions, budgets, and financial summaries are presented as parts of the same financial picture rather than isolated features.
+### Architecture at a Glance
 
-**Designed for clarity**
+```mermaid
+flowchart LR
+    UI["Routes & Components"] --> Q["TanStack Query / Zustand"]
+    Q --> API["Feature API Modules"]
+    API --> AX["Axios Client"]
+    AX --> MSW["MSW Handlers"]
+    MSW --> DATA["In-Memory Mock Data"]
+```
 
-The interface uses a consistent visual language, structured information, and reusable design patterns to make financial information easier to navigate.
+- **`app/routes/`** contains route-level pages and route guards.
+- **`app/components/`** is organized by feature (`dashboard`, `transactions`, `budget`, …)
+  with shared UI primitives under `components/shared`.
+- **`app/queries/` and `app/api/`** separate server-state hooks from HTTP contracts.
+- **`app/mocks/`** contains MSW handlers, in-memory data, and session fixtures. Mocks are
+  enabled only when `VITE_ENABLE_MOCKS=true`.
+- **`app/i18n/`** splits translations by domain for both `en` and `ar`.
 
-**Interactive workflows**
-
-The application demonstrates more than static screens. It includes interactive flows for exploring and managing financial information.
-
-**Conversational interaction**
-
-The AI assistant interface introduces another way to explore financial information through natural-language interaction.
-
-**Designed for different users and preferences**
-
-English and Arabic support, RTL layouts, and light and dark themes make the experience more adaptable.
-
-**Independent frontend demonstration**
-
-The application runs without the original backend. Its mock API layer allows frontend workflows to be demonstrated independently.
-
----
-
-## Built With
-
-| Area                   | Technologies                |
-| ---------------------- | --------------------------- |
-| Frontend               | React, TypeScript           |
-| Application Navigation | React Router v8             |
-| Styling                | Tailwind CSS v4, DaisyUI v5 |
-| Server State           | TanStack Query v5           |
-| Client State           | Zustand v5                  |
-| Forms and Validation   | React Hook Form, Zod        |
-| API Communication      | Axios                       |
-| Backend Simulation     | Mock Service Worker (MSW)   |
-| AI Interface           | assistant-ui                |
-| Localization           | i18next, react-i18next      |
-| Build and Tooling      | Vite, React Compiler        |
-| Icons                  | lucide-react                |
-
-The frontend uses a dedicated API layer and a simulated backend, allowing it to demonstrate realistic application interactions without requiring the original backend infrastructure.
+For a deeper look at the design and internals, see the
+**[Frontend Architecture and Engineering Documentation](./DOCUMENTATION.md)** and the
+**[Mock Backend Architecture notes](./docs/mock-backend-architecture.md)**.
 
 ---
 
-## Running Locally
-
-The repository can be run locally as a frontend demonstration.
+## Getting Started
 
 ### Requirements
 
-- Node.js 22+
-- pnpm 11.10.0+
+- **Node.js 22** (see `.nvmrc`)
+- **pnpm 10** (the repo pins `pnpm@10.34.10` via `packageManager`)
 
 ### Installation
 
 ```bash
-git clone <basis-repository-url>
+git clone https://github.com/john-roufaeil/basis.git
 cd basis
 pnpm install
+cp .env.example .env
 pnpm dev
 ```
 
 Open the local URL printed by the development server.
 
+### Environment Variables
+
+| Variable            | Description                                                            |
+| ------------------- | ---------------------------------------------------------------------- |
+| `VITE_API_BASE_URL` | Base URL the Axios clients point at (e.g. `http://localhost:8000`).    |
+| `VITE_ENABLE_MOCKS` | Set to `true` to register MSW and serve the mock API from the browser. |
+
+For a **mock-backed production demo build**, set both variables at build time:
+
+```bash
+VITE_ENABLE_MOCKS=true VITE_API_BASE_URL=http://localhost:8000 pnpm build
+```
+
+Without `VITE_ENABLE_MOCKS=true`, the mock worker is not registered and the app sends
+requests to `VITE_API_BASE_URL` directly (suitable for connecting a real backend).
+
 ### Available Scripts
 
-| Command             | Description                             |
-| ------------------- | --------------------------------------- |
-| `pnpm dev`          | Start the development server            |
-| `pnpm build`        | Build the application                   |
-| `pnpm lint`         | Run lint checks                         |
-| `pnpm typecheck`    | Run TypeScript checks                   |
-| `pnpm format:check` | Check code formatting                   |
-| `pnpm check:i18n`   | Check translation consistency and usage |
+| Command             | Description                               |
+| ------------------- | ----------------------------------------- |
+| `pnpm dev`          | Start the development server              |
+| `pnpm build`        | Build the production SPA                  |
+| `pnpm lint`         | Run ESLint with zero warnings allowed     |
+| `pnpm typecheck`    | Generate route types and run TypeScript   |
+| `pnpm format`       | Format the repository with Prettier       |
+| `pnpm format:check` | Verify formatting without writing changes |
+| `pnpm check:i18n`   | Check translation parity and key usage    |
 
 ---
 
-## Engineering Documentation
+## Project Structure
 
-For developers interested in how the frontend works internally, see:
+```text
+basis/
+├── app/
+│   ├── api/                 # Axios clients and feature API modules
+│   ├── components/          # Feature UI + shared primitives
+│   │   ├── accounts/
+│   │   ├── admin/
+│   │   ├── auth/
+│   │   ├── bank-statements/
+│   │   ├── budget/
+│   │   ├── chat/
+│   │   ├── dashboard/
+│   │   ├── investment-plans/
+│   │   ├── onboarding/
+│   │   ├── profile/
+│   │   ├── shared/
+│   │   └── transactions/
+│   ├── i18n/
+│   │   └── locales/         # en/ and ar/ translation files by domain
+│   ├── lib/                 # Utilities, constants, hooks
+│   ├── mocks/               # MSW worker, handlers, fixtures
+│   ├── queries/             # TanStack Query hooks
+│   ├── routes/              # Route pages and guards
+│   ├── store/               # Zustand stores
+│   ├── types/               # Shared TypeScript types
+│   ├── routes.ts            # Route configuration
+│   ├── root.tsx
+│   └── app.css
+├── docs/
+│   ├── assets/              # Product screenshots
+│   └── mock-backend-architecture.md
+├── public/                  # Static assets, bank logos, MSW worker
+├── scripts/                 # i18n parity and usage checks
+├── DOCUMENTATION.md         # Architecture and engineering reference
+├── package.json
+└── vite.config.ts
+```
 
-**[Frontend Architecture and Engineering Documentation](./documentation.md)**
+---
 
-The documentation covers:
+## What Is Simulated?
 
-- Application architecture and routing.
-- Component organization.
-- State management with TanStack Query and Zustand.
-- API modules and Axios configuration.
-- MSW mock backend and request interception.
-- Authentication and session simulation.
-- Data fetching, caching, and synchronization.
-- Forms and validation.
-- Internationalization and RTL.
-- Design system and theming.
-- Feature architecture.
-- AI assistant interface.
-- Performance and development tooling.
+| Functionality      | Implementation                                  |
+| ------------------ | ----------------------------------------------- |
+| Authentication     | Mock auth flows and demo accounts               |
+| User sessions      | Simulated tokens and session lifecycle          |
+| Financial accounts | In-memory fixtures                              |
+| Transactions       | Simulated records and CRUD operations           |
+| Budgets & goals    | Fixtures with frontend-driven workflows         |
+| Bank statements    | Demo statements, upload and parsing flows       |
+| AI assistant       | Scripted/streamed mock responses and tool cards |
+| API communication  | MSW request interception over Axios             |
+| Data persistence   | In-memory only — resets on reload               |
+
+The application does not connect to real banks, process real transactions, or provide
+verified financial recommendations.
+
+---
+
+## Background
+
+Basis is a rebranded frontend showcase derived from the ITI graduation project
+**[NBE Financial Advisor](https://github.com/john-roufaeil/nbe-financial-advisor-frontend)**.
+The original project provides the academic and product context; Basis gives the frontend an
+independent identity, refreshed visual direction, and a self-contained demo environment with
+a mock backend.
 
 ---
 
 ## Disclaimer
 
-Basis is a portfolio demonstration derived from an ITI graduation project. It is not a production financial application.
+Basis is a portfolio and frontend-engineering demonstration derived from an ITI graduation
+project. It is not a production financial application.
 
-All backend-dependent functionality is mocked. Financial information is demonstration data, authentication is simulated, and no real banking or financial services are connected.
-
-Do not enter real banking credentials or sensitive financial information into the application. It should not be used to manage actual finances or make financial decisions.
+All backend-dependent functionality is mocked. Financial information is demonstration data,
+authentication is simulated, and no real banking or financial services are connected. Do not
+enter real banking credentials or sensitive financial information into the application, and
+do not use it to manage actual finances or make financial decisions.
 
 ---
 
-_Basis — Personal finance, made clearer._
+<div align="center">
+  <sub><strong>Basis</strong> — Personal finance, made clearer.</sub>
+</div>

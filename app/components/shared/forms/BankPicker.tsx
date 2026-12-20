@@ -77,6 +77,8 @@ export function BankPicker({
           {value && (
             <img
               draggable="false"
+              loading="lazy"
+              decoding="async"
               src={getBankLogo(selectedCode)}
               alt=""
               className="size-4.5 shrink-0 rounded-full object-cover select-none"
@@ -105,6 +107,8 @@ export function BankPicker({
         <>
           <img
             draggable="false"
+            loading="lazy"
+            decoding="async"
             src={getBankLogo(code)}
             alt=""
             className="size-5 shrink-0 rounded-full object-cover select-none"

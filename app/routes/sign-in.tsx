@@ -9,17 +9,19 @@ import { Button } from "@/components/shared/Button";
 import { PasswordInput } from "@/components/shared/forms/PasswordInput";
 import { ForgotPasswordModal } from "@/components/auth/ForgotPasswordModal";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Landmark, MailCheck } from "lucide-react";
+import { ArrowLeft, Info, Landmark, MailCheck } from "lucide-react";
 import { useAuthStore } from "@/store/use-auth-store";
 import { useOnboardingStore } from "@/store/use-onboarding-store";
 import { usePageTitle } from "@/lib/use-page-title";
 import { useLogin, useBankLoginInitiate } from "@/queries/auth";
 import { useCheckProfileCompletion } from "@/queries/profile";
+import { DEMO_ADMIN_ACCOUNTS, DEMO_PASSWORD, DEMO_PROFILES } from "@/lib/constants/demo";
 import { ROUTE_SEGMENTS, localizedPath } from "@/lib/constants/routes";
 import { useBankOAuthPopup } from "@/lib/use-bank-oauth-popup";
 
 /** Slug of the (currently only) registered bank connector — see services/bank_connectors/mock_bank.py on the backend. */
 const MOCK_BANK_PROVIDER_SLUG = "mock_bank";
+const IS_DEMO_MODE = import.meta.env.VITE_ENABLE_MOCKS === "true";
 
 export default function SignIn() {
   const { lang } = useParams<{ lang: string }>();
@@ -66,11 +68,17 @@ export default function SignIn() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<SignInValues>({
     resolver: zodResolver(signInSchema),
     defaultValues: prefillEmail ? { email: prefillEmail } : undefined,
   });
+
+  function fillDemoCredentials(email: string) {
+    setValue("email", email, { shouldValidate: true, shouldDirty: true });
+    setValue("password", DEMO_PASSWORD, { shouldValidate: true, shouldDirty: true });
+  }
 
   async function onSubmit(values: SignInValues) {
     try {
@@ -164,6 +172,78 @@ export default function SignIn() {
             {t("signIn.submit")}
           </Button>
         </form>
+        {IS_DEMO_MODE && (
+          <section
+            aria-labelledby="demo-access-title"
+            className="border-base-300 bg-base-200/40 rounded-lg border p-3 text-sm"
+          >
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 id="demo-access-title" className="font-medium">
+                {t("signIn.demo.title")}
+              </h2>
+              <span className="text-base-content/60 text-xs">
+                {t("signIn.demo.password")}{" "}
+                <span className="font-mono" dir="ltr">
+                  {DEMO_PASSWORD}
+                </span>
+              </span>
+            </div>
+            <p className="text-base-content/60 mt-0.5 text-xs">{t("signIn.demo.hint")}</p>
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {DEMO_PROFILES.map((profile) => (
+                <li
+                  key={profile.email}
+                  className="flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium">{profile.name}</p>
+                    <p className="text-base-content/60 truncate text-xs" dir="ltr">
+                      {profile.email}
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    onClick={() => fillDemoCredentials(profile.email)}
+                    className="btn btn-outline btn-xs shrink-0"
+                    aria-label={t("signIn.demo.useProfile", { name: profile.name })}
+                  >
+                    {t("signIn.demo.use")}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+            <div className="border-base-300 mt-3 border-t pt-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium">{t("signIn.demo.adminTitle")}</span>
+                <Link
+                  to={localizedPath(lang!, ROUTE_SEGMENTS.admin)}
+                  className="link link-hover text-xs"
+                >
+                  {t("signIn.demo.adminOpen")}
+                </Link>
+              </div>
+              <ul className="mt-1.5 flex flex-col gap-1">
+                {DEMO_ADMIN_ACCOUNTS.map((account) => (
+                  <li
+                    key={account.email}
+                    className="flex items-center justify-between gap-2 text-xs"
+                  >
+                    <span className="font-mono" dir="ltr">
+                      {account.email}
+                    </span>
+                    <span className="text-base-content/60">
+                      {t(`admin.roles.${account.role}`)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="text-base-content/60 mt-2.5 flex items-start gap-1.5 text-xs">
+              <Info data-no-flip className="mt-0.5 size-3.5 shrink-0" />
+              <span>{t("signIn.demo.note")}</span>
+            </p>
+          </section>
+        )}
         <div className="divider text-base-content/40 text-xs">{t("signIn.or")}</div>
         <Button
           type="button"

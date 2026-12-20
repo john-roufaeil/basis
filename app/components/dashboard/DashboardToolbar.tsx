@@ -29,6 +29,8 @@ function AccountOption({ account }: { account?: BankAccount }) {
     <span className="flex min-w-0 items-center gap-2">
       <img
         draggable="false"
+        loading="lazy"
+        decoding="async"
         src={logo}
         alt=""
         className="size-4.5 shrink-0 rounded-full object-cover select-none"

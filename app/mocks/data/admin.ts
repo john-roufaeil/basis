@@ -1,4 +1,8 @@
-import { DEMO_PASSWORD } from "@/mocks/data/users";
+import {
+  DEMO_ADMIN_EMAIL,
+  DEMO_PASSWORD,
+  DEMO_REVIEWER_EMAIL,
+} from "@/lib/constants/demo";
 import type {
   AdminIssue,
   AdminProduct,
@@ -16,13 +20,13 @@ export interface MockAdmin {
 export const admins: MockAdmin[] = [
   {
     id: "a-reviewer",
-    email: "reviewer@basis.com",
+    email: DEMO_REVIEWER_EMAIL,
     password: DEMO_PASSWORD,
     role: "reviewer",
   },
   {
     id: "a-root",
-    email: "admin@basis.com",
+    email: DEMO_ADMIN_EMAIL,
     password: DEMO_PASSWORD,
     role: "super_admin",
   },

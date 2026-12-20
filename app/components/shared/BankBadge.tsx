@@ -19,6 +19,8 @@ export function BankBadge({
     <div className={`flex min-w-0 items-center gap-3 ${className}`}>
       <img
         draggable="false"
+        loading="lazy"
+        decoding="async"
         src={logo}
         alt={label ?? ""}
         className={`${size} shrink-0 rounded-full object-cover select-none`}
