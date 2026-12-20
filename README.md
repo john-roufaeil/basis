@@ -20,7 +20,7 @@
 [![MSW](https://img.shields.io/badge/API-Mocked_with_MSW-ff6a33)](https://mswjs.io)
 
 [**Live Demo**](https://basis-advisor.vercel.app) ·
-[**Engineering Documentation**](./DOCUMENTATION.md) ·
+[**Engineering Documentation**](./docs/documentation.md) ·
 [**Original Project**](https://github.com/john-roufaeil/nbe-financial-advisor-frontend)
 </div>
 
@@ -172,7 +172,7 @@ flowchart LR
 - **`app/i18n/`** splits translations by domain for both `en` and `ar`.
 
 For a deeper look at the design and internals, see the
-**[Frontend Architecture and Engineering Documentation](./DOCUMENTATION.md)** and the
+**[Frontend Architecture and Engineering Documentation](./docs/documentation.md)** and the
 **[Mock Backend Architecture notes](./docs/mock-backend-architecture.md)**.
 
 ---
@@ -250,9 +250,9 @@ basis/
 ├── docs/
 │   ├── assets/              # Product screenshots
 │   └── mock-backend-architecture.md
+|   └── documentation.md     # Architecture and engineering reference
 ├── public/                  # Static assets, bank logos, MSW worker
 ├── scripts/                 # i18n parity and usage checks
-├── DOCUMENTATION.md         # Architecture and engineering reference
 ├── package.json
 └── vite.config.ts
 ```
