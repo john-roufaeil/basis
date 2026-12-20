@@ -80,10 +80,10 @@ reset on reload.
 The admin interface is available at:
 
 ```text
-<base-url>/en/admin
+https://basis-advisor.vercel.app/en/admin
 ```
 
-Sign in with `admin@basis.com` (or `reviewer@basis.com`) and the shared demo password.
+Sign in with `admin@basis.com` (or `reviewer@basis.com`) and the shared demo password:  **`Demo1234!`**.
 
 ---
 
@@ -99,7 +99,7 @@ Sign in with `admin@basis.com` (or `reviewer@basis.com`) and the shared demo pas
 
 | Preview                                        | Description                                                                                    |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| ![Account Management](docs/assets/profile.png) | **Your accounts, organized.** A dedicated space for viewing and organizing financial accounts. |
+| ![Account Management](docs/assets/profile.png) | **Your bank accounts, organized.** A dedicated space for viewing and organizing financial accounts. |
 
 ### Transaction Management
 
