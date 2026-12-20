@@ -6,8 +6,6 @@ export default [
   // Unprefixed: emailed links carry no locale context.
   route("verify-email", "routes/verify-email.tsx"),
   route("reset-password", "routes/reset-password.tsx"),
-  // Fixed redirect_uri registered with the bank connector.
-  route("bank-connect/callback", "routes/bank-connect-callback.tsx"),
   layout("routes/lang-layout.tsx", [
     layout("routes/require-guest.tsx", [
       route(":lang", "routes/splash.tsx"),

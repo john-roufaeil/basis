@@ -6,8 +6,6 @@ import type {
   VerifyEmailConfirmBody,
   PasswordResetRequestBody,
   PasswordResetConfirmBody,
-  BankLoginInitiateBody,
-  BankLoginCallbackBody,
 } from "@/types/auth";
 import { useAuthStore } from "@/store/use-auth-store";
 import { toastApiError, toastSuccess } from "@/lib/toast";
@@ -93,21 +91,5 @@ export function useRequestPasswordReset() {
 export function useConfirmPasswordReset() {
   return useMutation({
     mutationFn: (body: PasswordResetConfirmBody) => authApi.confirmPasswordReset(body),
-  });
-}
-
-export function useBankLoginInitiate() {
-  return useMutation({
-    mutationFn: (body: BankLoginInitiateBody) => authApi.bankLoginInitiate(body),
-    onError: (error) => toastApiError(error),
-  });
-}
-
-export function useBankLoginCallback() {
-  const setTokens = useAuthStore((s) => s.setTokens);
-  return useMutation({
-    mutationFn: (body: BankLoginCallbackBody) => authApi.bankLoginCallback(body),
-    onSuccess: (tokens) => setTokens({ accessToken: tokens.access_token }),
-    onError: (error) => toastApiError(error),
   });
 }

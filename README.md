@@ -70,10 +70,11 @@ All demo accounts share the same password: **`Demo1234!`**
 | Administrator    | —           | `admin@basis.com`    | Super admin access to the admin dashboard            |
 | Reviewer         | —           | `reviewer@basis.com` | Reviewer access to the admin dashboard               |
 
-On mock-backed builds, the sign-in page includes a **Demo access** panel listing both demo
-profiles (Sara and Omar) with one-click **Use** actions that fill the form, plus a link to
-the admin sign-in with both admin accounts and a reminder that this is a demo and data may
-reset on reload.
+On mock-backed builds, the splash screen includes a **Demo accounts** panel with one-click
+sign-in for both demo profiles (Sara and Omar), the shared password, a link to the admin
+sign-in with both admin accounts, and a reminder that this is a demo and data may reset on
+reload. The sign-in form also has a **Demo** dropdown beside the email field to pick a demo
+account and fill both credentials.
 
 ### Admin Panel
 

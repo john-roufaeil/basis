@@ -83,7 +83,7 @@ export function NavigationProgressBar() {
       {showSpinner && (
         <div
           aria-hidden="true"
-          className={`bg-base-100 border-base-300 fixed inset-e-4 top-4 ${Z_TOOLTIP} pointer-events-none flex items-center gap-2 rounded-full border px-3 py-1.5 shadow-lg`}
+          className={`bg-base-100 border-base-300 fixed inset-x-0 top-4 mx-auto flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 shadow-lg ${Z_TOOLTIP} pointer-events-none`}
         >
           <span className="loading loading-spinner loading-xs text-primary" />
           <span className="text-base-content/70 text-xs font-medium">

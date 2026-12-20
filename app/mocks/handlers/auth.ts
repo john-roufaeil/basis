@@ -4,10 +4,7 @@ import type { AuthTokens, LoginBody, SignupBody } from "@/types/auth";
 import { apiUrl } from "@/mocks/url";
 import { users } from "@/mocks/data/users";
 import { makeAccessToken } from "@/mocks/auth-context";
-import type { BankLoginCallbackBody, BankLoginInitiateBody } from "@/types/auth";
 
-const BANK_LOGIN_USER_ID = "u-omar";
-const pendingStates = new Set<string>();
 const SESSION_KEY = "mock_session";
 
 const ok = () => new HttpResponse(null, { status: 204 });
@@ -70,22 +67,4 @@ export const authHandlers = [
   http.post(apiUrl(API_ENDPOINTS.authVerifyEmailConfirm), ok),
   http.post(apiUrl(API_ENDPOINTS.authPasswordResetRequest), ok),
   http.post(apiUrl(API_ENDPOINTS.authPasswordResetConfirm), ok),
-  http.post(apiUrl(API_ENDPOINTS.authBankLoginInitiate), async ({ request }) => {
-    const body = (await request.json()) as BankLoginInitiateBody;
-    if (body.provider_slug !== "mock_bank")
-      return HttpResponse.json({ detail: "Unknown provider." }, { status: 400 });
-    const state = crypto.randomUUID();
-    pendingStates.add(state);
-    const code = crypto.randomUUID();
-    const authorize_url = `${window.location.origin}/bank-connect/callback?code=${code}&state=${state}`;
-    return HttpResponse.json({ state, authorize_url });
-  }),
-
-  http.post(apiUrl(API_ENDPOINTS.authBankLoginCallback), async ({ request }) => {
-    const body = (await request.json()) as BankLoginCallbackBody;
-    if (!pendingStates.delete(body.state))
-      return HttpResponse.json({ detail: "Invalid state." }, { status: 400 });
-    localStorage.setItem(SESSION_KEY, BANK_LOGIN_USER_ID);
-    return HttpResponse.json(tokensFor(BANK_LOGIN_USER_ID));
-  }),
 ];

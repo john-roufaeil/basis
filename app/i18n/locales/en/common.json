@@ -74,7 +74,6 @@
     "addAccount": {
       "title": "Add Bank Account",
       "add": "Add Bank Account",
-      "connecting": "Connecting your account…",
       "accountType": "Account type",
       "accountTypes": {
         "checking": "Checking",

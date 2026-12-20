@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "@/components/shared/preferences/LanguageSwitcher";
 import { ThemeToggle } from "@/components/shared/preferences/ThemeToggle";
-import { Z_DROPDOWN } from "@/lib/z-index";
 import { useLayoutTier } from "@/lib/use-layout-tier";
 import { useThemeStore } from "@/store/use-theme-store";
 import { SkipLinks } from "@/components/shared/layout/SkipLinks";
@@ -15,10 +14,13 @@ import { SkipLinks } from "@/components/shared/layout/SkipLinks";
 export function AuthLayout({
   children,
   align = "center",
+  width = "md",
 }: {
   children: React.ReactNode;
   /** Vertical alignment of the content column within its panel. */
   align?: "center" | "start";
+  /** Content column max width — `2xl` suits richer pages like the splash screen. */
+  width?: "md" | "2xl";
 }) {
   const { t } = useTranslation();
   const isDark = useThemeStore((state) => state.theme === "dark");
@@ -30,11 +32,6 @@ export function AuthLayout({
     <div
       className={`bg-base-100 relative flex min-h-screen flex-col ${lg("lg:h-screen lg:flex-row lg:overflow-hidden")}`}
     >
-      <div className={`absolute inset-e-8 top-8 flex items-center gap-2 ${Z_DROPDOWN}`}>
-        <ThemeToggle />
-        <LanguageSwitcher variant="btn-ghost" className="btn-sm bg-base-200" />
-      </div>
-
       {/* Branded image panel — full-height column on desktop, banner on mobile. */}
       {/* Pinned to the light palette via data-theme regardless of the site-wide
           dark mode toggle — daisyUI redeclares every --color-* token directly
@@ -106,12 +103,19 @@ export function AuthLayout({
           links={[{ href: "#main-content", label: t("nav.skipToMainContent") }]}
         />
 
+        <div className="flex shrink-0 items-center justify-end gap-2 p-4 pb-0 lg:px-10 lg:pt-6">
+          <ThemeToggle />
+          <LanguageSwitcher variant="btn-ghost" className="btn-sm bg-base-200" />
+        </div>
+
         <div
           id="main-content"
           tabIndex={-1}
-          className={`flex flex-1 justify-center p-4 focus:outline-none ${lg("lg:p-10")} ${align === "start" ? "items-start" : "items-center"}`}
+          className={`flex flex-1 justify-center p-4 focus:outline-none ${lg("lg:px-10 lg:pt-4 lg:pb-10")} ${align === "start" ? "items-start" : "items-center"}`}
         >
-          <div className="w-full max-w-md">{children}</div>
+          <div className={`w-full ${width === "2xl" ? "max-w-2xl" : "max-w-md"}`}>
+            {children}
+          </div>
         </div>
       </div>
     </div>

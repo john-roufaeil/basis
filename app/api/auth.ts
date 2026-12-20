@@ -7,9 +7,6 @@ import type {
   VerifyEmailConfirmBody,
   PasswordResetRequestBody,
   PasswordResetConfirmBody,
-  BankLoginInitiateBody,
-  BankLoginInitiateResponse,
-  BankLoginCallbackBody,
 } from "@/types/auth";
 
 export async function signup(body: SignupBody): Promise<AuthTokens> {
@@ -59,21 +56,4 @@ export async function confirmPasswordReset(
   body: PasswordResetConfirmBody,
 ): Promise<void> {
   await apiClient.post(API_ENDPOINTS.authPasswordResetConfirm, body);
-}
-
-export async function bankLoginInitiate(
-  body: BankLoginInitiateBody,
-): Promise<BankLoginInitiateResponse> {
-  const res = await apiClient.post<BankLoginInitiateResponse>(
-    API_ENDPOINTS.authBankLoginInitiate,
-    body,
-  );
-  return res.data;
-}
-
-export async function bankLoginCallback(
-  body: BankLoginCallbackBody,
-): Promise<AuthTokens> {
-  const res = await apiClient.post<AuthTokens>(API_ENDPOINTS.authBankLoginCallback, body);
-  return res.data;
 }

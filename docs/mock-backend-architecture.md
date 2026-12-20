@@ -101,7 +101,7 @@ app/mocks/
     wrappers.ts               # explicit raw -> wire mapping helpers
 
   handlers/
-    auth.ts                   # end-user auth, admin auth, bank login
+    auth.ts                   # end-user auth, admin auth
     profile.ts                # profile, preferences, consent, export
     accounts.ts
     transactions.ts
@@ -165,7 +165,7 @@ app/mocks/
     clock.ts
     random.ts                 # seeded deterministic PRNG
     controls.ts               # latency, one-shot faults, reset, inspection API
-    outbox.ts                 # verification/reset/bank-login messages for devtools
+    outbox.ts                 # verification/reset messages for devtools
 
   devtools/
     mount.tsx                 # separate dev-only root; never part of product routes
@@ -334,7 +334,7 @@ A simulated expired/invalid access token returns 401 and lets the existing clien
 
 Preserve the distinction between `terms_of_service` (a frontend profile-completion redirect) and `data_processing` (an endpoint policy that can reject protected operations). Consent state is part of the user's profile/consent records. Revocation updates that state and affects subsequent protected requests according to the existing contract; it does not silently delete financial history unless the real API does. Seed personas cover complete, missing-terms, revoked-data-processing, and unverified-email cases so the existing guards can be exercised.
 
-Email verification, password reset, and bank-login initiation do not contact external systems. They write messages to the mock outbox (visible only in the dev controls), and the corresponding confirm/callback endpoints validate the issued token or simulated bank consent. This lets the existing screens complete their flows without bypassing them.
+Email verification and password reset do not contact external systems. They write messages to the mock outbox (visible only in the dev controls), and the corresponding confirm endpoints validate the issued token. This lets the existing screens complete their flows without bypassing them.
 
 ## 7. Wire contracts, validation, errors, and loading
 

@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Navigate, useNavigate } from "react-router";
@@ -7,6 +7,8 @@ import { Lock } from "lucide-react";
 import { AdminAuthLayout } from "@/components/admin/AdminAuthLayout";
 import { Button } from "@/components/shared/Button";
 import { PasswordInput } from "@/components/shared/forms/PasswordInput";
+import { SimpleSelect } from "@/components/shared/forms/SimpleSelect";
+import { DEMO_ADMIN_ACCOUNTS, DEMO_PASSWORD, IS_DEMO_MODE } from "@/lib/constants/demo";
 import { RestoringScreen } from "@/components/shared/auth/RestoringScreen";
 import { usePageTitle } from "@/lib/use-page-title";
 import { useAdminLogin } from "@/queries/admin";
@@ -40,8 +42,29 @@ export default function AdminSignIn() {
   const {
     register,
     handleSubmit,
+    setValue,
+    control,
     formState: { errors },
   } = useForm<Values>({ resolver: zodResolver(schema) });
+
+  const demoAdminOptions = DEMO_ADMIN_ACCOUNTS.map((account) => ({
+    value: account.email,
+    label: t(`admin.roles.${account.role}`),
+  }));
+
+  const emailValue = useWatch({ control, name: "email" });
+  const selectedDemoEmail = IS_DEMO_MODE
+    ? (DEMO_ADMIN_ACCOUNTS.find(
+        (account) => account.email.toLowerCase() === emailValue?.trim().toLowerCase(),
+      )?.email ?? "")
+    : "";
+
+  function chooseDemoAccount(email: string) {
+    const account = DEMO_ADMIN_ACCOUNTS.find((a) => a.email === email);
+    if (!account) return;
+    setValue("email", account.email, { shouldValidate: true, shouldDirty: true });
+    setValue("password", DEMO_PASSWORD, { shouldValidate: true, shouldDirty: true });
+  }
 
   if (isRegularUser) {
     return <NotFound />;
@@ -74,19 +97,34 @@ export default function AdminSignIn() {
           </p>
         </div>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
-          <label className="flex flex-col gap-1">
-            <span className="label-text">{t("signIn.email")}</span>
-            <input
-              type="email"
-              id="admin-signin-email"
-              autoComplete="username"
-              placeholder={t("signIn.email")}
-              className="input input-bordered w-full"
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? "admin-signin-email-error" : undefined}
-              {...register("email")}
-            />
-          </label>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="admin-signin-email" className="label-text">
+              {t("signIn.email")}
+            </label>
+            <div className="flex items-center gap-2">
+              <input
+                type="email"
+                id="admin-signin-email"
+                autoComplete="username"
+                placeholder={t("signIn.email")}
+                className="input input-bordered min-w-0 flex-1"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? "admin-signin-email-error" : undefined}
+                {...register("email")}
+              />
+              {IS_DEMO_MODE && (
+                <SimpleSelect
+                  value={selectedDemoEmail}
+                  options={demoAdminOptions}
+                  onChange={chooseDemoAccount}
+                  ariaLabel={t("admin.signIn.demo.chooseLabel")}
+                  placeholder={t("admin.signIn.demo.choose")}
+                  triggerSize="md"
+                  className="w-32 shrink-0 sm:w-36"
+                />
+              )}
+            </div>
+          </div>
           {errors.email && (
             <span
               id="admin-signin-email-error"

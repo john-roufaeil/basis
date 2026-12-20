@@ -43,8 +43,6 @@ export const API_ENDPOINTS = {
   authVerifyEmailConfirm: "/auth/verify-email/confirm",
   authPasswordResetRequest: "/auth/password-reset/request",
   authPasswordResetConfirm: "/auth/password-reset/confirm",
-  authBankLoginInitiate: "/auth/bank-login/initiate",
-  authBankLoginCallback: "/auth/bank-login/callback",
   adminAuthLogin: "/admin/auth/login",
   adminAuthRefresh: "/admin/auth/refresh",
   adminAuthLogout: "/admin/auth/logout",

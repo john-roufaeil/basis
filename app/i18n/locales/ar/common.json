@@ -74,7 +74,6 @@
     "addAccount": {
       "title": "إضافة حساب بنكي",
       "add": "إضافة حساب بنكي",
-      "connecting": "جارٍ ربط حسابك…",
       "accountType": "نوع الحساب",
       "accountTypes": {
         "checking": "حساب جاري",

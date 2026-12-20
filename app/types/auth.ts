@@ -39,17 +39,3 @@ export interface PasswordResetConfirmBody {
   t: string;
   new_password: string;
 }
-
-export interface BankLoginInitiateBody {
-  provider_slug: string;
-}
-
-export interface BankLoginInitiateResponse {
-  state: string;
-  authorize_url: string;
-}
-
-export interface BankLoginCallbackBody {
-  code: string;
-  state: string;
-}

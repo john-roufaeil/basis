@@ -5,7 +5,11 @@
       "subtitle": "Internal staff access only.",
       "submit": "Sign in",
       "badge": "Admin Portal",
-      "notice": "Admin accounts are separate from customer accounts and are monitored."
+      "notice": "Admin accounts are separate from customer accounts and are monitored.",
+      "demo": {
+        "choose": "Demo",
+        "chooseLabel": "Choose a demo admin account"
+      }
     },
     "dashboard": {
       "title": "Admin Dashboard",
