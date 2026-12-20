@@ -9,9 +9,7 @@ export default tseslint.config(
     ignores: [
       "build",
       ".react-router",
-      ".react-router.bak-root-owned",
       "node_modules",
-      "public/mockServiceWorker.js",
       "public/mockServiceWorker.js",
     ],
   },
