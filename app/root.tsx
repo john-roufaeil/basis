@@ -17,8 +17,7 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "icon", href: "/favicon.ico" },
-  { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+  { rel: "icon", href: "/favicon.ico", type: "image/x-icon", sizes: "any" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
